@@ -12,6 +12,7 @@
 \usepackage{booktabs}
 \usepackage{tikz}
 \usepackage{listings}
+\usepackage{qrcode}
 \def\UrlBreaks{\do\/\do-\do_}
 
 % -------------------------------------------------------------------------
@@ -865,7 +866,7 @@ circuitos CA \cite{nilsson2016circuitos}.
 % -------------------------------------------------------------------------
 \begin{frame}{Mão na Massa: Como começar hoje}
   \begin{enumerate}
-    \item \textbf{Baixe ou clone} a pasta \texttt{modelo-eletrica-ifg} do repositório da turma.
+    \item \textbf{Baixe ou clone} o repositório da turma: \url{https://github.com/jeanjpimenta/eng-eletrica-ifg-goiania}.
     \item \textbf{Escolha o modo} em \texttt{modelo-eletrica.tex}: \texttt{[relatorio]}, \texttt{[preprojetot]} (IC) ou \texttt{[tcc]}.
     \item \textbf{Preencha seus dados} (nome, título, orientador, disciplina).
     \item \textbf{Escreva seus capítulos} dentro de \texttt{tex/} e adicione suas fontes em \texttt{bib/bibliografia.bib}.
@@ -883,12 +884,26 @@ circuitos CA \cite{nilsson2016circuitos}.
     \fill[ifgVerdeEscuro] (current page.north west) rectangle ([xshift=0.55cm]current page.south west);
     \fill[ifgVerde] ([xshift=0.55cm]current page.north west) rectangle ([xshift=0.72cm]current page.south west);
   \end{tikzpicture}
-  \centering
-  \vspace{1.2cm}
-  {\Huge\color{ifgVerdeEscuro}\textbf{Obrigado!}}\\[0.4cm]
-  {\large\color{ifgCinza}Dúvidas? Vamos explorar o modelo juntos ao vivo.}\\[1.0cm]
-  \includegraphics[height=2.2cm]{fig/logo-ifg-vertical-goiania.png}\\[0.4cm]
-  {\small\color{ifgTexto}\textbf{Engenharia Elétrica -- IFG Câmpus Goiânia}}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering
+      {\Huge\color{ifgVerdeEscuro}\textbf{Obrigado!}}\\[0.35cm]
+      {\large\color{ifgCinza}Dúvidas? Vamos explorar o modelo juntos ao vivo.}\\[0.75cm]
+      \includegraphics[height=2.1cm]{fig/logo-ifg-vertical-goiania.png}\\[0.3cm]
+      {\small\color{ifgTexto}\textbf{Engenharia Elétrica -- IFG Câmpus Goiânia}}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \begin{block}{Material Completo no GitHub}
+        \centering
+        \vspace{0.2cm}
+        \qrcode[height=3.4cm]{https://github.com/jeanjpimenta/eng-eletrica-ifg-goiania}\\[0.25cm]
+        {\scriptsize\url{github.com/jeanjpimenta/eng-eletrica-ifg-goiania}}\\[0.1cm]
+        {\footnotesize\color{ifgCinza}Slides, modelo TCC/IC, CVs e exemplos!}
+        \vspace{0.15cm}
+      \end{block}
+    \end{column}
+  \end{columns}
 \end{frame}
 }
 
