@@ -1,0 +1,123 @@
+% =========================================================================
+% CARTA DE SMITH E DIAGRAMAS POLARES EM LATEX (PGFPLOTS)
+% Eletromagnetismo, Linhas de Transmissão e Antenas -- Engenharia Elétrica
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{smithchart, polar}
+
+\title{\textbf{Carta de Smith e Diagramas Polares com \texttt{pgfplots}}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+% -------------------------------------------------------------------------
+% 1. CARTA DE SMITH (IMPEDÂNCIAS NORMALIZADAS)
+% -------------------------------------------------------------------------
+\section*{1. Carta de Smith --- Trajetória de Impedância e Casamento}
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{smithchart}[
+      width=11.5cm,
+      title={Carta de Smith Normalizada ($Z_0 = 50\,\Omega$)},
+      show origin=true,
+      legend pos=outer north east
+    ]
+      % Ponto de casamento perfeito (z = 1 + j0)
+      \addplot[only marks, mark=*, mark size=3pt, green!60!black] coordinates {(1, 0)};
+      \addlegendentry{Casado ($z = 1 + j0$)}
+
+      % Carga indutiva z_L = 0.5 + j1.0
+      \addplot[only marks, mark=square*, mark size=3pt, red!80!black] coordinates {(0.5, 1.0)};
+      \addlegendentry{Carga $z_L = 0{,}5 + j1{,}0$}
+
+      % Curva de impedância variando com a frequência
+      \addplot[blue!80!black, very thick, smooth] coordinates {
+        (0.2, -1.5)
+        (0.35, -0.8)
+        (0.5, -0.2)
+        (0.8, 0.3)
+        (1.2, 0.9)
+        (1.8, 1.6)
+      };
+      \addlegendentry{Varredura $S_{11}(f)$}
+    \end{smithchart}
+  \end{tikzpicture}
+  \caption{Exemplo de Carta de Smith vetorial com pontos de carga e varredura em frequência.}
+\end{figure}
+
+\newpage
+
+% -------------------------------------------------------------------------
+% 2. DIAGRAMA POLAR (PADRÃO DE IRRADIAÇÃO DE ANTENA)
+% -------------------------------------------------------------------------
+\section*{2. Diagrama Polar --- Padrão de Irradiação de Antenas}
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{polaraxis}[
+      width=10.5cm,
+      xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+      ytick={0.25, 0.5, 0.75, 1.0},
+      ymin=0, ymax=1.05,
+      title={Diagrama Polar Normalizado de Ganho},
+      legend pos=outer north east
+    ]
+      % Padrão em "8" (dipolo aproximado: |sin(theta)|)
+      \addplot[blue!80!black, very thick, domain=0:360, samples=180]
+        {abs(sin(x))};
+      \addlegendentry{Dipolo ($|\sin\theta|$)}
+
+      % Padrão cardióide diretivo: 0.5*(1 + cos(theta))
+      \addplot[red!80!black, thick, dashed, domain=0:360, samples=180]
+        {0.5*(1 + cos(x))};
+      \addlegendentry{Cardióide Diretivo}
+    \end{polaraxis}
+  \end{tikzpicture}
+  \caption{Diagrama polar de irradiação gerado nativamente em \LaTeX.}
+\end{figure}
+
+\newpage
+
+% -------------------------------------------------------------------------
+% 3. GRÁFICO POLAR: FUNÇÃO DE ONDA vs. DENSIDADE DE PROBABILIDADE
+% -------------------------------------------------------------------------
+\section*{3. Gráfico Polar: Função de Onda $|\psi(\theta)|$ e Densidade $|\psi(\theta)|^2$}
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{polaraxis}[
+      width=10.8cm,
+      xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+      ytick={0.25, 0.5, 0.75, 1.0},
+      ymin=0, ymax=1.08,
+      title={Harmônico Angular $Y_2^0(\theta) \propto \frac{1}{2}(3\cos^2\theta - 1)$},
+      legend pos=outer north east
+    ]
+      % Módulo da função de onda |psi(theta)| em vermelho
+      \addplot[red!85!black, very thick, fill=red!12, fill opacity=0.55, domain=0:360, samples=240]
+        {abs(0.5*(3*(cos(x))^2 - 1))};
+      \addlegendentry{Função de onda $|\psi(\theta)|$}
+
+      % Densidade de probabilidade |psi(theta)|^2 em azul
+      \addplot[blue!85!black, very thick, fill=blue!20, fill opacity=0.6, domain=0:360, samples=240]
+        {(0.5*(3*(cos(x))^2 - 1))^2};
+      \addlegendentry{Densidade $|\psi(\theta)|^2$}
+    \end{polaraxis}
+  \end{tikzpicture}
+  \caption{Comparação polar entre a amplitude da função de onda (vermelho) e a densidade de probabilidade (azul), evidenciando o estreitamento dos lóbulos ao elevar ao quadrado.}
+\end{figure}
+
+\end{document}

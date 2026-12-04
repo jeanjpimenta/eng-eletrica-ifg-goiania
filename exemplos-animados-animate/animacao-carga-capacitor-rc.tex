@@ -1,0 +1,83 @@
+% =========================================================================
+% ANIMAÇÃO TEMPORAL EM PDF: CARGA DE UM CAPACITOR RC NO TEMPO
+% Engenharia Elétrica -- IFG Câmpus Goiânia
+% ATENÇÃO: Para visualizar a animação, abra o PDF no PdfCraft, Adobe Acrobat
+% Reader ou Okular.
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{animate}
+
+\title{\textbf{Animação em PDF: Carga de um Capacitor em Circuito RC}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent
+Esta animação ilustra a evolução temporal da tensão sobre o capacitor durante o processo de carga:
+\[
+  v_C(t) = V_0 \left( 1 - e^{-t/\tau} \right), \qquad \tau = R \cdot C
+\]
+\textit{(Abra este PDF no \textbf{PdfCraft}, \textbf{Adobe Acrobat Reader} ou \textbf{Okular} e clique nos controles abaixo do gráfico para reproduzir.)}
+
+\vspace{0.6cm}
+
+\begin{center}
+\begin{animateinline}[controls, loop, poster=first]{8}
+  \multiframe{26}{iStep=0+1}{%
+    \begin{tikzpicture}[scale=1.1]
+      \useasboundingbox (-1.3,-1.0) rectangle (11.2,5.4);
+
+      % Eixos
+      \draw[->, thick] (0,0) -- (10.5,0) node[right]{$t / \tau$};
+      \draw[->, thick] (0,0) -- (0,4.8) node[above]{$v_C(t) / V_0$};
+
+      % Grade e marcações de 1tau a 5tau
+      \foreach \k in {1,2,3,4,5} {
+        \draw[gray!25, thin] (\k*2, 0) -- (\k*2, 4.3);
+        \node[below, font=\footnotesize] at (\k*2, 0) {$\k\tau$};
+      }
+      \node[below, font=\footnotesize] at (0,0) {$0$};
+
+      % Linha de regime permanente (100% de V0)
+      \draw[dashed, gray!70] (0,4.0) -- (10.2,4.0);
+      \node[left, font=\footnotesize] at (0,4.0) {$1{,}0\,V_0$};
+      \node[left, font=\footnotesize] at (0,2.53) {$0{,}632\,V_0$};
+      \draw[dotted, gray!60] (0,2.53) -- (2.0,2.53) -- (2.0,0);
+
+      % Tempo normalizado atual: t/tau = iStep * 0.2 (vai de 0 a 5.0)
+      \pgfmathsetmacro{\tNorm}{\iStep * 0.2}
+      \pgfmathsetmacro{\vcNorm}{1 - exp(-\tNorm)}
+      \pgfmathsetmacro{\vcPct}{round(100*\vcNorm)}
+
+      % Curva teórica até o instante atual
+      \ifnum\iStep>0
+        \draw[blue!80!black, ultra thick, domain=0:\tNorm, samples=60]
+          plot ({2*\x}, {4*(1 - exp(-\x))});
+      \fi
+
+      % Ponto atual e projeções
+      \pgfmathsetmacro{\px}{2*\tNorm}
+      \pgfmathsetmacro{\py}{4*\vcNorm}
+      \draw[dashed, red!75!black] (\px,0) -- (\px,\py) -- (0,\py);
+      \fill[red!85!black] (\px,\py) circle (2.8pt);
+
+      % Caixa de leitura instantânea
+      \node[draw, fill=blue!5, rounded corners=3pt, anchor=north east, font=\small]
+        at (10.2, 4.9) {$t = \tNorm\,\tau \quad \vert \quad v_C \approx \vcPct\%\,V_0$};
+    \end{tikzpicture}%
+  }%
+\end{animateinline}
+\end{center}
+
+\end{document}

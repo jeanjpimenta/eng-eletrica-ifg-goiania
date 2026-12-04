@@ -1,0 +1,76 @@
+% =========================================================================
+% ANIMAÇÃO TEMPORAL EM PDF: FASOR GIRANTE PROJETANDO SENOIDE NO TEMPO
+% Engenharia Elétrica -- IFG Câmpus Goiânia
+% ATENÇÃO: Para visualizar a animação, abra o PDF no PdfCraft, Adobe Acrobat
+% Reader ou Okular. Navegadores mostram apenas o primeiro quadro.
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{animate}
+
+\title{\textbf{Animação em PDF: Fasor Girante e Senoide no Tempo}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent
+O diagrama abaixo utiliza o pacote \texttt{animate} para demonstrar como um fasor girando com velocidade angular $\omega$ gera uma tensão senoidal $v(t) = V_p \sin(\omega t)$ no domínio do tempo.
+\textit{(Abra este PDF no \textbf{PdfCraft}, \textbf{Adobe Acrobat Reader} ou \textbf{Okular} e clique nos controles abaixo da figura para reproduzir.)}
+
+\vspace{0.8cm}
+
+\begin{center}
+\begin{animateinline}[controls, loop, poster=first]{10}
+  \multiframe{25}{iAngle=0+15}{%
+    \begin{tikzpicture}[scale=1.05]
+      % Caixa delimitadora fixa para evitar tremor entre frames
+      \useasboundingbox (-2.6,-2.5) rectangle (9.2,2.5);
+
+      % --- LADO ESQUERDO: CÍRCULO TRIGONOMÉTRICO / FASOR ---
+      \draw[gray!40, thin, ->] (-2.2,0) -- (2.2,0) node[right]{\footnotesize Re};
+      \draw[gray!40, thin, ->] (0,-2.1) -- (0,2.1) node[above]{\footnotesize Im};
+      \draw[gray!60, thick] (0,0) circle (1.6);
+
+      % Posição atual do fasor
+      \pgfmathsetmacro{\px}{1.6*cos(\iAngle)}
+      \pgfmathsetmacro{\py}{1.6*sin(\iAngle)}
+      \draw[->, blue!80!black, ultra thick] (0,0) -- (\px,\py);
+      \fill[blue!80!black] (\px,\py) circle (2.2pt);
+
+      % --- LADO DIREITO: ONDA SENOIDAL NO TEMPO ---
+      \draw[gray!40, thin, ->] (3.0,0) -- (8.8,0) node[right]{\footnotesize $\omega t$};
+      \draw[gray!40, thin, ->] (3.0,-2.0) -- (3.0,2.0) node[above]{\footnotesize $v(t)$};
+
+      % Senoide completa em cinza claro como guia
+      \draw[gray!25, thick, domain=0:360, samples=72]
+        plot ({3.0 + \x/72}, {1.6*sin(\x)});
+
+      % Senoide preenchida até o ângulo atual
+      \ifnum\iAngle>0
+        \draw[red!85!black, ultra thick, domain=0:\iAngle, samples=50]
+          plot ({3.0 + \x/72}, {1.6*sin(\x)});
+      \fi
+
+      % Ponto atual na senoide e linha de projeção horizontal
+      \pgfmathsetmacro{\tx}{3.0 + \iAngle/72}
+      \draw[dashed, green!55!black, thick] (\px,\py) -- (\tx,\py);
+      \fill[red!85!black] (\tx,\py) circle (2.5pt);
+
+      % Rótulo do ângulo atual
+      \node[anchor=north west, font=\small] at (-2.3,-2.0) {$\omega t = \iAngle^\circ$};
+    \end{tikzpicture}%
+  }%
+\end{animateinline}
+\end{center}
+
+\end{document}

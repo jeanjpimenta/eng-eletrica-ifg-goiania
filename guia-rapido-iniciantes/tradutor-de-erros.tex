@@ -1,0 +1,79 @@
+% =========================================================================
+% TRADUTOR DE ERROS COMUNS EM LATEX (1 PÁGINA PARA IMPRESSÃO)
+% IFG -- Câmpus Goiânia
+% =========================================================================
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.3cm, bottom=1.3cm, left=1.5cm, right=1.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+\definecolor{ifgEscuro}{HTML}{00592D}
+\definecolor{ifgVerde}{HTML}{2F9E41}
+\definecolor{alertaVermelho}{HTML}{B91C1C}
+\definecolor{texto}{HTML}{1F2937}
+
+\pagestyle{empty}
+\color{texto}
+
+\begin{document}
+\sloppy
+
+\noindent
+\begin{tikzpicture}
+  \fill[ifgEscuro] (0,0) rectangle (\textwidth, 1.35cm);
+  \fill[ifgVerde] (0,0) rectangle (\textwidth, 0.10cm);
+  \node[anchor=west, text=white] at (0.35cm, 0.88cm) {\large\textbf{Tradutor de Erros Comuns em \LaTeX\ (Sem Pânico!)}};
+  \node[anchor=west, text=white!85] at (0.35cm, 0.38cm) {\footnotesize Os 6 avisos que mais assustam iniciantes e como resolver em 10 segundos};
+\end{tikzpicture}
+
+\vspace{0.35cm}
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \begin{tabular}{@{}p{4.3cm} p{5.2cm} p{6.8cm}@{}}
+    \toprule
+    \textbf{Mensagem de Erro / Aviso} & \textbf{O que significa na prática} & \textbf{Como resolver rápido} \\
+    \midrule
+    \textcolor{alertaVermelho}{\texttt{! Missing \$ inserted.}} &
+    Você usou um símbolo matemático (\texttt{\_}, \texttt{\^}, \texttt{\textbackslash omega}, \texttt{\textbackslash frac}) fora do modo matemático. &
+    Coloque entre cifrões \texttt{\$...\$} (se for matemática) ou use \texttt{\textbackslash\_} (se for um sublinhado no texto normal). \\[8pt]
+
+    \textcolor{alertaVermelho}{\texttt{! Undefined control sequence.}} &
+    Você digitou um comando que não existe ou esqueceu o pacote dele. &
+    Confira a ortografia do comando (ex.: \texttt{\textbackslash textbf} e não \texttt{\textbackslash textb}) ou carregue o pacote no preâmbulo (ex.: \texttt{\textbackslash usepackage\{amsmath\}}). \\[8pt]
+
+    \textcolor{alertaVermelho}{\texttt{! File `...' not found.}} &
+    O \LaTeX\ não achou a imagem, arquivo \texttt{.tex} ou pacote. &
+    Verifique o caminho (\texttt{./fig/foto.png}), evite acentos/espaços no nome do arquivo ou atualize o MiKTeX. \\[8pt]
+
+    \textcolor{alertaVermelho}{\texttt{! Extra \}, or forgotten \textbackslash endgroup.}} &
+    Faltou abrir ou fechar uma chave \texttt{\{ \}} ou um ambiente \texttt{\textbackslash end\{...\}}. &
+    Olhe a linha indicada no erro e confira se todas as chaves abertas foram fechadas. \\[8pt]
+
+    \textcolor{alertaVermelho}{\textbf{Apareceu \texttt{??} no PDF}} &
+    Referência cruzada (\texttt{\textbackslash ref}) ou citação (\texttt{\textbackslash cite}) ainda não resolvida. &
+    Compile \textbf{duas vezes} seguidas! Se for citação, rode o \texttt{BibTeX} antes de compilar novamente e confira a chave no \texttt{.bib}. \\[8pt]
+
+    \textcolor{alertaVermelho}{\textbf{Texto cortado após \texttt{\%}}} &
+    O símbolo \texttt{\%} inicia um comentário e esconde o resto da linha. &
+    Para imprimir porcentagem no texto, escreva sempre \texttt{\textbackslash\%} (ex.: \texttt{100\textbackslash\%}). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\noindent\textbf{\color{ifgEscuro}Regra de Ouro ao Debugar:}
+\begin{enumerate}
+  \item Leia sempre o \textbf{primeiro erro} de cima para baixo (os erros seguintes costumam ser efeito dominó do primeiro).
+  \item Deu um erro estranho ao compilar? Teste comentar a última linha que você alterou usando \texttt{\%} e compile de novo.
+  \item Travou em algum comando específico? Pesquise a mensagem no \textbf{TeX Stack Exchange} (\texttt{tex.stackexchange.com}).
+\end{enumerate}
+
+\end{document}

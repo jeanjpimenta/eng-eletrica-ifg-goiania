@@ -11,6 +11,9 @@ Repositório de apoio para a palestra **"Domine o LaTeX na Engenharia Elétrica:
 | `modelos-cv-latex/` | 5 modelos prontos de **Currículos (CVs)** (ATS, Sidebar, Acadêmico e com Foto) | [README dos Currículos](modelos-cv-latex/README.md) |
 | `exemplos-engenharia-eletrica/` | Circuitos (`CircuiTikZ`), Bode/ondas (`pgfplots`), controle e `siunitx` | [README dos Exemplos](exemplos-engenharia-eletrica/README.md) |
 | `exemplo-relatorio-lab/` | Exemplo pronto de **Relatório de Laboratório** usando `[relatorio]` em dupla | [README do Relatório](exemplo-relatorio-lab/README.md) |
+| `guia-rapido-iniciantes/` | **Cola Rápida**, **Tradutor de Erros** e **Primeiro Documento** (1 pág. p/ impressão) | [README Iniciantes](guia-rapido-iniciantes/README.md) |
+| `exemplos-animados-animate/` | Gráficos temporais animados em PDF (**Fasor $\rightarrow$ Senoide** e **Carga RC**) | [README Animações](exemplos-animados-animate/README.md) |
+| `exemplos-diversos/` | **Versatilidade do LaTeX (60 exemplos):** Exatas, Biológicas, Humanas, Artes, Direito e Gestão | [README Diversos](exemplos-diversos/README.md) |
 | `guia-organizacao-tcc/` | Guia completo (MD + PDF) de pastas, arquivos e ciclo de vida do TCC | [Guia de Organização](guia-organizacao-tcc/GUIA-ORGANIZACAO-TCC.md) |
 | `classe-ifg-main/` | Repositório original da `classe-ifg` (referência intacta) | [README original](classe-ifg-main/README.md) |
 

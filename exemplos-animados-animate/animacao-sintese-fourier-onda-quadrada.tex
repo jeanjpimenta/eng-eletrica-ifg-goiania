@@ -1,0 +1,78 @@
+% =========================================================================
+% ANIMAÇÃO AVANÇADA EM PDF: SÍNTESE DE FOURIER (ONDA QUADRADA E HARMÔNICOS)
+% Análise de Sinais / Qualidade de Energia -- Engenharia Elétrica (IFG)
+% Mostra a soma progressiva dos harmônicos ímpares convergindo para a
+% onda quadrada ideal (e evidenciando o fenômeno de Gibbs nas bordas).
+% ATENÇÃO: Abra no PdfCraft, Adobe Acrobat Reader ou Okular.
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{animate}
+
+\title{\textbf{Animação em PDF: Síntese de Fourier de uma Onda Quadrada}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent
+Qualquer sinal periódico não senoidal (como a tensão de saída de um inversor ou corrente de carga não linear) pode ser decomposto em uma soma de senoides harmônicas:
+\[
+  f_N(t) = \frac{4}{\pi} \sum_{\substack{k=1 \\ k\text{ ímpar}}}^{N} \frac{\sin(k \omega t)}{k}
+\]
+\textit{(Abra este PDF no \textbf{PdfCraft}, \textbf{Adobe Acrobat Reader} ou \textbf{Okular} para ver os harmônicos sendo somados.)}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{animateinline}[controls, loop, poster=first]{2}
+  \multiframe{10}{iHarm=1+2}{%
+    \begin{tikzpicture}[xscale=1.5, yscale=1.6]
+      \useasboundingbox (-0.4,-1.65) rectangle (6.7,1.75);
+
+      % Eixos
+      \draw[->, gray!70, thick] (-0.2,0) -- (6.5,0) node[right]{\footnotesize $\omega t$};
+      \draw[->, gray!70, thick] (0,-1.45) -- (0,1.5) node[above]{\footnotesize $f(t)$};
+      \node[below, font=\scriptsize] at (3.1416,0) {$\pi$};
+      \node[below, font=\scriptsize] at (6.2832,0) {$2\pi$};
+
+      % Onda quadrada ideal em cinza tracejado
+      \draw[gray!50, dashed, thick]
+        (0,0) -- (0,1) -- (3.1416,1) -- (3.1416,-1) -- (6.2832,-1) -- (6.2832,0);
+
+      % Soma parcial até o harmônico iHarm
+      \draw[blue!85!black, very thick, smooth]
+        plot[domain=0:360, samples=90]
+        ({\x * 3.1416 / 180}, {
+          (4/3.1416) * (
+            sin(\x)
+            + (\iHarm>=3 ? sin(3*\x)/3 : 0)
+            + (\iHarm>=5 ? sin(5*\x)/5 : 0)
+            + (\iHarm>=7 ? sin(7*\x)/7 : 0)
+            + (\iHarm>=9 ? sin(9*\x)/9 : 0)
+            + (\iHarm>=11 ? sin(11*\x)/11 : 0)
+            + (\iHarm>=13 ? sin(13*\x)/13 : 0)
+            + (\iHarm>=15 ? sin(15*\x)/15 : 0)
+            + (\iHarm>=17 ? sin(17*\x)/17 : 0)
+            + (\iHarm>=19 ? sin(19*\x)/19 : 0)
+          )
+        });
+
+      % Caixa de indicação do harmônico máximo atual
+      \node[draw, fill=blue!5, rounded corners=3pt, anchor=north east, font=\small]
+        at (6.4, 1.55) {Soma até o \textbf{\iHarmº harmônico}};
+    \end{tikzpicture}%
+  }%
+\end{animateinline}
+\end{center}
+
+\end{document}

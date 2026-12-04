@@ -1,0 +1,132 @@
+% =========================================================================
+% ANIMAÇÃO EM PDF: CARTA DE SMITH (SWR CONSTANTE) E FEIXE POLAR GIRANTE
+% Eletromagnetismo e Antenas -- Engenharia Elétrica (IFG Câmpus Goiânia)
+% ATENÇÃO: Abra no PdfCraft, Adobe Acrobat Reader ou Okular.
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{smithchart, polar}
+\usepackage{animate}
+
+\title{\textbf{Animações em PDF: Carta de Smith e Diagrama Polar}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+% -------------------------------------------------------------------------
+% PÁGINA 1: CARTA DE SMITH ANIMADA (DESLOCAMENTO EM LINHA DE TRANSMISSÃO)
+% -------------------------------------------------------------------------
+\section*{1. Carta de Smith: Deslocamento em Linha de Transmissão ($|\Gamma| = 0{,}5$)}
+\noindent
+Ao caminhar da carga em direção ao gerador ao longo de uma linha sem perdas ($0$ a $\lambda/2$), o coeficiente de reflexão $\Gamma(d) = |\Gamma| e^{j\theta}$ gira em módulo constante, descrevendo um círculo de SWR constante ($\text{ROE} = 3{,}0$).
+\textit{(Abra no \textbf{PdfCraft}, \textbf{Adobe Acrobat Reader} ou \textbf{Okular}.)}
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{animateinline}[controls, loop, poster=first]{8}
+  \multiframe{25}{iAng=0+15}{%
+    \begin{tikzpicture}
+      % Cálculo exato de z = (1 + Gamma) / (1 - Gamma) para |Gamma| = 0.5
+      \pgfmathsetmacro{\gr}{0.5*cos(\iAng)}
+      \pgfmathsetmacro{\gi}{0.5*sin(\iAng)}
+      \pgfmathsetmacro{\den}{(1-\gr)*(1-\gr) + \gi*\gi}
+      \pgfmathsetmacro{\znr}{(1 - \gr*\gr - \gi*\gi)/\den}
+      \pgfmathsetmacro{\zni}{(2*\gi)/\den}
+      \begin{smithchart}[
+        width=9.5cm,
+        show origin=true,
+        title={$\theta_\Gamma = \iAng^\circ \ \vert\ z \approx \pgfmathprintnumber[precision=2]{\znr} + j(\pgfmathprintnumber[precision=2]{\zni})$}
+      ]
+        % Círculo de SWR constante (|Gamma| = 0.5 -> 25 pontos)
+        \addplot[blue!35, thick, domain=0:360, samples=73] (
+          {(1 - 0.25)/((1 - 0.5*cos(x))^2 + (0.5*sin(x))^2)},
+          {(2*0.5*sin(x))/((1 - 0.5*cos(x))^2 + (0.5*sin(x))^2)}
+        );
+        % Ponto atual de impedância normalizada
+        \addplot[only marks, mark=*, mark size=3.5pt, red!85!black]
+          coordinates {(\znr, \zni)};
+      \end{smithchart}
+    \end{tikzpicture}%
+  }%
+\end{animateinline}
+\end{center}
+
+\newpage
+
+% -------------------------------------------------------------------------
+% PÁGINA 2: DIAGRAMA POLAR ANIMADO (VARREDURA DE FEIXE / BEAMFORMING)
+% -------------------------------------------------------------------------
+\section*{2. Diagrama Polar: Varredura de Feixe Diretivo (\textit{Beamforming})}
+\noindent
+Simulação da orientação eletrônica do lóbulo principal de um arranjo de antenas conforme o ângulo de apontamento $\theta_0$ varia de $0^\circ$ a $360^\circ$.
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{animateinline}[controls, loop, poster=first]{10}
+  \multiframe{25}{iBeam=0+15}{%
+    \begin{tikzpicture}
+      \begin{polaraxis}[
+        width=9.5cm,
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        ytick={0.25,0.5,0.75,1.0},
+        ymin=0, ymax=1.05,
+        title={Direção do Feixe: $\theta_0 = \iBeam^\circ$}
+      ]
+        \addplot[blue!85!black, very thick, fill=blue!15, domain=0:360, samples=120]
+          {(0.5*(1 + cos(x - \iBeam)))^3};
+      \end{polaraxis}
+    \end{tikzpicture}%
+  }%
+\end{animateinline}
+\end{center}
+
+\newpage
+
+% -------------------------------------------------------------------------
+% PÁGINA 3: GRÁFICO POLAR ANIMADO (FUNÇÃO DE ONDA vs DENSIDADE |psi|^2)
+% -------------------------------------------------------------------------
+\section*{3. Gráfico Polar Animado: Função de Onda $|\psi(\theta, t)|$ vs. $|\psi(\theta, t)|^2$}
+\noindent
+Comparação dinâmica entre a amplitude da função de onda angular (vermelho) e sua densidade de probabilidade (azul) durante a rotação/variação de fase $\alpha$.
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{animateinline}[controls, loop, poster=first]{8}
+  \multiframe{25}{iFase=0+15}{%
+    \begin{tikzpicture}
+      \begin{polaraxis}[
+        width=9.5cm,
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        ytick={0.25,0.5,0.75,1.0},
+        ymin=0, ymax=1.08,
+        title={Ângulo de fase: $\alpha = \iFase^\circ$},
+        legend pos=outer north east
+      ]
+        \addplot[red!85!black, very thick, fill=red!12, fill opacity=0.55, domain=0:360, samples=160]
+          {abs(0.5*(3*(cos(x - \iFase))^2 - 1))};
+        \addlegendentry{$|\psi(\theta)|$}
+
+        \addplot[blue!85!black, very thick, fill=blue!20, fill opacity=0.6, domain=0:360, samples=160]
+          {(0.5*(3*(cos(x - \iFase))^2 - 1))^2};
+        \addlegendentry{$|\psi(\theta)|^2$}
+      \end{polaraxis}
+    \end{tikzpicture}%
+  }%
+\end{animateinline}
+\end{center}
+
+\end{document}

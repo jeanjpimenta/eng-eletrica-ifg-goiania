@@ -12,6 +12,7 @@ Esta pasta reúne códigos `.tex` autocontidos (e seus PDFs compilados) com os p
 | `graficos-pgfplots-bode.tex` | Diagrama de Bode em escala logarítmica e ondas senoidais trifásicas ($120^\circ$) | `pgfplots` |
 | `diagramas-controle-fasores.tex` | Diagrama de blocos de controle PID em malha fechada, triângulo de potências e diagrama fasorial | `tikz` |
 | `siunitx-e-equacoes.tex` | Unidades no SI (`\qty`, `\ang`), tabela com alinhamento decimal (`S`) e equações clássicas | `siunitx`, `amsmath`, `booktabs` |
+| `carta-smith-e-polar.tex` | **Carta de Smith** normalizada ($Z_0 = 50\,\Omega$) e **Diagrama Polar** de irradiação de antenas | `pgfplots` (`smithchart`, `polar`) |
 
 ---
 

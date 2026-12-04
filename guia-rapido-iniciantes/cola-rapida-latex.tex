@@ -1,0 +1,132 @@
+% =========================================================================
+% COLA RÁPIDA DE LATEX PARA ENGENHARIA ELÉTRICA (1 PÁGINA PARA IMPRESSÃO)
+% IFG -- Câmpus Goiânia
+% =========================================================================
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.1cm, bottom=1.1cm, left=1.2cm, right=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\definecolor{ifgEscuro}{HTML}{00592D}
+\definecolor{ifgVerde}{HTML}{2F9E41}
+\definecolor{fundoCaixa}{HTML}{F4F7F5}
+\definecolor{ifgCinza}{HTML}{6B7280}
+\definecolor{texto}{HTML}{1F2937}
+
+\pagestyle{empty}
+\color{texto}
+
+\newcommand{\secao}[1]{%
+  \vspace{0.22cm}
+  \noindent{\color{ifgEscuro}\normalsize\textbf{\MakeUppercase{#1}}}\\[-2pt]
+  {\color{ifgVerde}\rule{\linewidth}{1.1pt}}\\[4pt]
+}
+
+\begin{document}
+
+% --- CABEÇALHO COMPACTO PARA IMPRESSÃO ---
+\noindent
+\begin{tikzpicture}
+  \fill[ifgEscuro] (0,0) rectangle (\textwidth, 1.35cm);
+  \fill[ifgVerde] (0,0) rectangle (\textwidth, 0.10cm);
+  \node[anchor=west, text=white] at (0.35cm, 0.88cm) {\large\textbf{Cola Rápida de \LaTeX\ -- Engenharia Elétrica (IFG Goiânia)}};
+  \node[anchor=west, text=white!85] at (0.35cm, 0.38cm) {\footnotesize Os comandos essenciais que resolvem 95\% dos seus relatórios, IC e TCC};
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+% --- DUAS COLUNAS ---
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \secao{1. Estrutura do Texto}
+  \footnotesize
+  \begin{tabular}{@{}ll@{}}
+    \textbf{Comando} & \textbf{Resultado} \\
+    \midrule
+    \texttt{\textbackslash chapter\{Título\}} & Novo capítulo (no TCC) \\
+    \texttt{\textbackslash section\{Título\}} & Nova seção numerada \\
+    \texttt{\textbackslash subsection\{Título\}} & Subseção numerada \\
+    \texttt{\textbackslash textbf\{texto\}} & \textbf{Texto em negrito} \\
+    \texttt{\textbackslash textit\{texto\}} & \textit{Texto em itálico} \\
+    \texttt{\textbackslash sigla\{CA\}\{Corr. Alt.\}} & Sigla automática (\textsf{classe-ifg}) \\
+    Linha em branco & Novo parágrafo \\
+    \texttt{\% comentário} & Ignorado pelo compilador \\
+  \end{tabular}
+
+  \secao{2. Listas (Tópicos e Numeradas)}
+  \footnotesize
+  \texttt{\textbackslash begin\{itemize\}} \textit{(ou \texttt{enumerate} para números)}\\
+  \texttt{\ \ \textbackslash item Primeiro item}\\
+  \texttt{\ \ \textbackslash item Segundo item}\\
+  \texttt{\textbackslash end\{itemize\}}
+
+  \secao{3. Referências Cruzadas e ABNT}
+  \scriptsize
+  \begin{tabular}{@{}ll@{}}
+    \texttt{\textbackslash label\{fig:circ\}} & Marca uma figura/equação \\
+    \texttt{\textbackslash ref\{fig:circ\}} & Insere o número automático \\
+    \texttt{\textbackslash eqref\{eq:ohm\}} & Insere número entre parênteses \\
+    \texttt{\textbackslash cite\{sadiku2013\}} & Citação: (ALEXANDER; SADIKU, 2013) \\
+    \texttt{\textbackslash citeonline\{sadiku2013\}} & Citação: Alexander e Sadiku (2013) \\
+  \end{tabular}
+
+  \secao{4. Cuidado: Caracteres Reservados}
+  \footnotesize
+  No texto normal, sempre coloque barra invertida antes de:\\[3pt]
+  \centering
+  \textbf{\texttt{\textbackslash\%}} \quad \textbf{\texttt{\textbackslash\_}} \quad \textbf{\texttt{\textbackslash\&}} \quad \textbf{\texttt{\textbackslash\$}} \quad \textbf{\texttt{\textbackslash\#}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \secao{5. Matemática e Engenharia Elétrica}
+  \scriptsize
+  \begin{tabular}{@{}ll@{}}
+    \textbf{Código} & \textbf{Renderizado} \\
+    \midrule
+    \texttt{\$V = R \textbackslash cdot I\$} & Fórmula no texto: $V = R \cdot I$ \\
+    \texttt{\textbackslash begin\{equation\}...\textbackslash end\{equation\}} & Equação numerada \\
+    \texttt{\textbackslash frac\{a\}\{b\}} & Fração: $\frac{a}{b}$ \\
+    \texttt{x\textasciicircum 2 \text{ e } V\_\{\textbackslash text\{out\}\}} & Potência $x^2$ e subscrito $V_{\text{out}}$ \\
+    \texttt{\textbackslash sqrt\{LC\}} & Raiz quadrada: $\sqrt{LC}$ \\
+    \texttt{\textbackslash int\_0\textasciicircum T \text{ e } \textbackslash sum\_\{n=1\}\textasciicircum\{\textbackslash infty\}} & Integral $\int_0^T$ e somatório $\sum_{n=1}^{\infty}$ \\
+    \texttt{\textbackslash mathbf\{V\}, \textbackslash dot\{I\}} & Vetor $\mathbf{V}$ e fasor $\dot{I}$ \\
+    \texttt{\textbackslash angle, \textbackslash omega, \textbackslash pi, \textbackslash Omega} & Símbolos: $\angle$, $\omega$, $\pi$, $\Omega$ \\
+    \texttt{\textbackslash qty\{220\}\{\textbackslash volt\}} & Unidade SI (\texttt{siunitx}): 220 V \\
+  \end{tabular}
+
+  \secao{6. Inserindo Figuras}
+  \footnotesize
+  \texttt{\textbackslash begin\{figure\}[!ht]}\\
+  \texttt{\ \ \textbackslash centering}\\
+  \texttt{\ \ \textbackslash includegraphics[width=0.7\textbackslash textwidth]\{./fig/nome\}}\\
+  \texttt{\ \ \textbackslash caption\{Descrição da figura.\}}\\
+  \texttt{\ \ \textbackslash label\{fig:nome\}}\\
+  \texttt{\ \ \textbackslash fontefig\{Elaborada pelo autor\}}\\
+  \texttt{\textbackslash end\{figure\}}
+
+  \secao{7. Modos da \textsf{classe-ifg}}
+  \footnotesize
+  Na 1ª linha de \texttt{modelo-eletrica.tex}, troque entre:\\[2pt]
+  \texttt{[relatorio]} $\bullet$ \texttt{[preprojetot]} (IC) $\bullet$ \texttt{[qualificacaot]} $\bullet$ \texttt{[tcc]}
+
+  \secao{8. Onde Editar e Aprender Mais}
+  \footnotesize
+  \textbf{Editores:} Overleaf, \textbf{ForjaTeX IDE} (\texttt{forjatex.com.br}) ou VS Code.\\
+  \textbf{Figuras TikZ:} \textbf{ForjaTikZ} e \texttt{texample.net}.\\
+  \textbf{Dúvidas:} \texttt{tex.stackexchange.com} \textbar\ \textbf{Manuais:} \texttt{ctan.org}.
+\end{minipage}
+
+\vspace{0.2cm}
+\begin{center}
+  \scriptsize\color{ifgCinza}
+  Repositório da turma: \textbf{github.com/jeanjpimenta/eng-eletrica-ifg-goiania} \textbar\ \textit{Dica: nunca use acentos ou espaços em nomes de arquivos!}
+\end{center}
+
+\end{document}

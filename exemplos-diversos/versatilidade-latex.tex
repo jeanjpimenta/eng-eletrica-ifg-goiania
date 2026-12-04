@@ -1,0 +1,695 @@
+% =========================================================================
+% A VERSATILIDADE DO LATEX: 60 EXEMPLOS MULTIDISCIPLINARES
+% Áreas: Exatas, Engenharias, Biológicas/Saúde, Humanas/Sociais,
+%        Linguística/Artes/Música e Direito/Economia/Gestão.
+% =========================================================================
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,brazil]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.8cm, bottom=1.8cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{paracol}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage[american, RPvoltages]{circuitikz}
+\usetikzlibrary{arrows.meta, shapes, positioning, decorations.pathmorphing, automata}
+\usepackage[colorlinks=true, linkcolor=corTema, urlcolor=corTema]{hyperref}
+
+\definecolor{corTema}{HTML}{00592D}
+\definecolor{corSec}{HTML}{2F9E41}
+\definecolor{corTexto}{HTML}{1F2937}
+\definecolor{corCinza}{HTML}{6B7280}
+
+\color{corTexto}
+\sloppy
+
+\titleformat{\section}
+  {\Large\bfseries\color{corTema}}
+  {\thesection.}{0.5em}{}
+  [\vspace{2pt}{\color{corSec}\titlerule\titlerule}\vspace{6pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{corTema}}
+  {\thesubsection}{0.5em}{}
+
+\newtheorem{teorema}{Teorema}
+\newcommand{\cifra}[2]{$\stackrel{\text{\textbf{\color{corTema}#1}}}{\text{#2}}$}
+
+\title{\textbf{A Versatilidade do \LaTeX: 60 Exemplos em Diversas Áreas}}
+\author{Exatas, Engenharias, Biológicas, Humanas, Artes, Direito e Gestão\\IFG -- Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% =========================================================================
+\section{Ciências Exatas e Computação (Exemplos 1 a 10)}
+% =========================================================================
+
+\subsection{Matemática: Teorema e Demonstração (\texttt{amsthm})}
+\begin{teorema}[Identidade de Euler]
+Para todo $\theta \in \mathbb{R}$, vale $e^{i\theta} = \cos\theta + i\sin\theta$. Para $\theta = \pi$, tem-se $e^{i\pi} + 1 = 0$.
+\end{teorema}
+\begin{proof}
+Expandindo $e^{i\theta}$ em série de Taylor e agrupando termos pares e ímpares, obtêm-se $\cos\theta$ e $i\sin\theta$.
+\end{proof}
+
+\subsection{Álgebra Linear: Matriz de Rotação 2D}
+\[
+  R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}, \qquad \det R(\theta) = \cos^2\theta + \sin^2\theta = 1
+\]
+
+\subsection{Cálculo: Integral Dupla em Coordenadas Polares}
+\[
+  \iint_D e^{-(x^2+y^2)}\,dx\,dy = \int_0^{2\pi}\int_0^{\infty} e^{-r^2}\,r\,dr\,d\theta = \pi
+\]
+
+\subsection{Matemática: Triângulo de Pascal e Binômio de Newton}
+Construção visual dos coeficientes binomiais $\binom{n}{k}$ e suas respectivas expansões algébricas:
+
+\vspace{0.1cm}
+\noindent
+\begin{minipage}[c]{0.44\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.65]
+    \foreach \n in {0,...,4} {
+      \foreach \k in {0,...,\n} {
+        \pgfmathtruncatemacro{\x}{2*\k - \n}
+        \pgfmathtruncatemacro{\y}{-\n}
+        % Cálculo manual/binom via fatorial simples para n<=4
+        \ifnum\n=0 \def\val{1}\fi
+        \ifnum\n=1 \def\val{1}\fi
+        \ifnum\n=2 \ifnum\k=1 \def\val{2}\else \def\val{1}\fi\fi
+        \ifnum\n=3 \ifnum\k=0 \def\val{1}\else\ifnum\k=3 \def\val{1}\else\def\val{3}\fi\fi\fi
+        \ifnum\n=4 \ifnum\k=0 \def\val{1}\else\ifnum\k=4 \def\val{1}\else\ifnum\k=2 \def\val{6}\else\def\val{4}\fi\fi\fi\fi
+        \node[circle, draw=corTema, fill=corSec!15, minimum size=0.52cm, inner sep=1pt, font=\scriptsize\bfseries] at (\x*0.68, \y*0.85) {\val};
+      }
+    }
+  \end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.54\textwidth}
+  \footnotesize
+  \begin{align*}
+    (a+b)^0 &= 1 \\
+    (a+b)^1 &= 1a + 1b \\
+    (a+b)^2 &= 1a^2 + 2ab + 1b^2 \\
+    (a+b)^3 &= 1a^3 + 3a^2b + 3ab^2 + 1b^3 \\
+    (a+b)^4 &= 1a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + 1b^4
+  \end{align*}
+\end{minipage}
+
+\subsection{Computação: Árvore Binária de Busca (\texttt{TikZ})}
+\begin{center}
+  \begin{tikzpicture}[
+    level distance=0.85cm,
+    level 1/.style={sibling distance=3.4cm},
+    level 2/.style={sibling distance=1.7cm},
+    every node/.style={circle, draw=corTema, fill=corSec!10, minimum size=0.55cm, font=\footnotesize\bfseries}
+  ]
+    \node {50}
+      child { node {30} child { node {20} } child { node {40} } }
+      child { node {70} child { node {60} } child { node {80} } };
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Teoria da Computação: Autômato Finito (\texttt{automata})}
+\begin{center}
+  \begin{tikzpicture}[->, >=Latex, shorten >=1pt, auto, node distance=2.6cm, thick]
+    \node[state, initial, accepting] (q0) {$q_0$};
+    \node[state, right of=q0] (q1) {$q_1$};
+    \path (q0) edge[loop above] node{1} (q0) edge[bend left] node{0} (q1)
+          (q1) edge[loop above] node{1} (q1) edge[bend left] node{0} (q0);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Grafos: Rede Ponderada (Caminho Mínimo)}
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, v/.style={circle, draw, fill=blue!8, minimum size=0.55cm, font=\footnotesize\bfseries}]
+    \node[v] (A) at (0,0) {A};
+    \node[v] (B) at (2.2,0.8) {B};
+    \node[v] (C) at (2.2,-0.8) {C};
+    \node[v] (D) at (4.4,0) {D};
+    \draw (A) -- node[above]{\footnotesize 4} (B) -- node[above]{\footnotesize 3} (D);
+    \draw (A) -- node[below]{\footnotesize 2} (C) -- node[below]{\footnotesize 1} (D);
+    \draw (B) -- node[right]{\footnotesize 1} (C);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Algoritmos: Pseudocódigo Estruturado}
+\begin{quote}\small\ttfamily
+\textbf{função} BuscaBinária(v, chave):\\
+\hspace*{0.5cm}esq $\leftarrow$ 0; dir $\leftarrow$ tamanho(v) - 1\\
+\hspace*{0.5cm}\textbf{enquanto} esq $\le$ dir \textbf{faça} meio $\leftarrow$ (esq + dir) / 2 ...
+\end{quote}
+
+\subsection{Estatística: Distribuição Normal ($\mu \pm \sigma = 68{,}27\%$)}
+\begin{center}
+  \begin{tikzpicture}[xscale=1.0, yscale=2.6]
+    \fill[corSec!25, domain=-1:1, samples=30] (-1,0) -- plot (\x, {0.3989*exp(-0.5*\x*\x)}) -- (1,0) -- cycle;
+    \draw[corTema, very thick, domain=-3:3, samples=60] plot (\x, {0.3989*exp(-0.5*\x*\x)});
+    \draw[->, gray, thick] (-3.2,0) -- (3.2,0) node[right]{\footnotesize $z$};
+    \node[font=\footnotesize\bfseries, corTema] at (0,0.16) {$68{,}27\%$};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Estatística: Dispersão e Reta de Regressão Linear}
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (5.2,0) node[right]{\footnotesize $x$};
+    \draw[->] (0,0) -- (0,2.8) node[above]{\footnotesize $y$};
+    \draw[red!80!black, very thick] (0.2,0.4) -- (4.8,2.4);
+    \foreach \x/\y in {0.6/0.7, 1.2/0.8, 1.9/1.3, 2.5/1.2, 3.2/1.8, 4.0/2.0, 4.5/2.3} {
+      \fill[blue!80!black] (\x,\y) circle (2.2pt);
+    }
+  \end{tikzpicture}
+\end{center}
+
+% =========================================================================
+\section{Física, Química e Engenharias (Exemplos 11 a 20)}
+% =========================================================================
+
+\subsection{Física Quântica e Mecânica (Dirac + Plano Inclinado)}
+\[
+  \hat{H}|\psi_n\rangle = E_n|\psi_n\rangle, \qquad \langle\psi_m|\psi_n\rangle = \delta_{mn}
+\]
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, scale=0.85]
+    \draw (0,0) -- (4.5,0) -- (4.5,2.2) -- cycle;
+    \begin{scope}[shift={(2.5,1.22)}, rotate=26]
+      \draw[fill=blue!12] (-0.45,0) rectangle (0.45,0.55);
+      \draw[->, red!80!black] (0,0.28) -- (0,1.2) node[above]{\footnotesize $\vec{N}$};
+    \end{scope}
+    \draw[->, blue!80!black] (2.4,1.45) -- (2.4,0.35) node[below]{\footnotesize $\vec{P}$};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Física de Partículas: Diagrama de Feynman}
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, scale=0.85]
+    \coordinate (v1) at (0,0); \coordinate (v2) at (2.4,0);
+    \draw[->, blue!80!black] (-1.4,1.0) node[left]{$e^-$} -- (v1);
+    \draw[->, blue!80!black] (v1) -- (-1.4,-1.0) node[left]{$e^+$};
+    \draw[decorate, decoration={snake, amplitude=2pt, segment length=5pt}, red!80!black] (v1) -- node[above=3pt]{\footnotesize $\gamma$} (v2);
+    \draw[->, blue!80!black] (v2) -- (3.8,1.0) node[right]{$\mu^-$};
+    \draw[->, blue!80!black] (3.8,-1.0) node[right]{$\mu^+$} -- (v2);
+    \fill (v1) circle (2pt); \fill (v2) circle (2pt);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Óptica Geométrica: Lente Convergente}
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, scale=0.8]
+    \draw[gray, thin] (-4.5,0) -- (4.8,0);
+    \draw[<->, blue!80!black, ultra thick] (0,-1.6) -- (0,1.6);
+    \draw[->, corTema, ultra thick] (-3.6,0) -- (-3.6,1.1) node[above]{\footnotesize Objeto};
+    \draw[->, red!80!black, ultra thick] (4.2,0) -- (4.2,-1.3) node[below]{\footnotesize Imagem};
+    \draw[orange!85!black] (-3.6,1.1) -- (0,1.1) -- (4.2,-1.3);
+    \draw[green!55!black] (-3.6,1.1) -- (4.2,-1.3);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Termodinâmica: Ciclo de Carnot ($P \times V$)}
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, scale=0.85]
+    \draw[->] (0,0) -- (4.5,0) node[right]{\footnotesize $V$};
+    \draw[->] (0,0) -- (0,2.8) node[above]{\footnotesize $P$};
+    \draw[blue!80!black, very thick] (0.8,2.2) to[bend right=20] (2.4,1.4) to[bend right=15] (3.6,0.5) to[bend left=18] (1.6,1.0) to[bend left=15] (0.8,2.2);
+    \node[font=\scriptsize] at (2.1,1.3) {Trabalho $W$};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Química Geral: Estequiometria e Entalpia}
+\[
+  \mathrm{2\,H_2(g) + O_2(g) \longrightarrow 2\,H_2O(\ell)}, \qquad \Delta H^\circ = -571{,}6\text{ kJ/mol}
+\]
+
+\subsection{Química Orgânica: Anel Benzênico ($\text{C}_6\text{H}_6$)}
+\begin{center}
+  \begin{tikzpicture}[scale=0.65, thick]
+    \draw (0:1) -- (60:1) -- (120:1) -- (180:1) -- (240:1) -- (300:1) -- cycle;
+    \draw (0,0) circle (0.62);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Engenharia Civil: Viga Biapoiada e Carga Distribuída}
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, scale=0.9]
+    \draw[ultra thick] (0,0) -- (5,0);
+    \draw (0,0) -- (-0.25,-0.4) -- (0.25,-0.4) -- cycle;
+    \draw (5,0) -- (4.75,-0.4) -- (5.25,-0.4) -- cycle;
+    \foreach \x in {0.4,1.0,...,4.6} { \draw[->, red!80!black] (\x,0.7) -- (\x,0.05); }
+    \draw[red!80!black] (0.4,0.7) -- (4.6,0.7) node[midway, above]{\footnotesize $q$ (kN/m)};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Engenharia Elétrica: Ponte de Wheatstone (\texttt{CircuiTikZ})}
+Condição de equilíbrio ($i_G = 0$): $R_1 R_x = R_2 R_3 \implies R_x = \dfrac{R_2}{R_1} R_3$.
+\begin{center}
+  \begin{circuitikz}[scale=0.85]
+    % Nós do losango da ponte
+    \coordinate (top) at (3, 4.0);
+    \coordinate (bot) at (3, 0.0);
+    \coordinate (left) at (1.0, 2.0);
+    \coordinate (right) at (5.0, 2.0);
+
+    % Resistores dos 4 braços
+    \draw (top) to[R, l_=$R_1$] (left)
+                to[R, l_=$R_3$] (bot);
+    \draw (top) to[R, l=$R_2$] (right)
+                to[R, l=$R_x$] (bot);
+
+    % Galvanômetro central entre os nós A e B
+    \draw (left) node[left=2pt]{\footnotesize $A$}
+          to[rmeter, t=$G$, *-*] (right) node[right=2pt]{\footnotesize $B$};
+
+    % Alimentação CC
+    \draw (top) -- (-0.8, 4.0) to[V, v=$V_{\text{in}}$] (-0.8, 0.0) -- (bot);
+  \end{circuitikz}
+\end{center}
+
+\subsection{Engenharia de Controle: Resposta Subamortecida ao Degrau}
+\begin{center}
+  \begin{tikzpicture}[scale=0.85]
+    \draw[->] (0,0) -- (5.5,0) node[right]{\footnotesize $t$};
+    \draw[->] (0,0) -- (0,2.3) node[above]{\footnotesize $y(t)$};
+    \draw[dashed, gray] (0,1.5) -- (5.2,1.5);
+    \draw[blue!80!black, very thick, domain=0:5.2, samples=80]
+      plot (\x, {1.5*(1 - exp(-0.9*\x)*cos(3.5*\x r))});
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Astronomia: Órbita Elíptica de Kepler}
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[gray, dashed] (0,0) ellipse (2.6 and 1.5);
+    \fill[orange!90!black] (-1.4,0) circle (0.24) node[below=6pt, black]{\footnotesize Sol};
+    \fill[blue!80!black] (2.25,0.75) circle (0.12) node[right=4pt, black]{\footnotesize Planeta};
+  \end{tikzpicture}
+\end{center}
+
+% =========================================================================
+\section{Ciências Biológicas e Saúde (Exemplos 21 a 30)}
+% =========================================================================
+
+\subsection{Genética: Quadro de Punnett ($Aa \times Aa$)}
+\begin{center}\small
+  \begin{tabular}{c|cc}
+    \textbf{Gametas} & \textbf{A} & \textbf{a} \\ \hline
+    \textbf{A} & $AA$ (Dominante) & $Aa$ (Heterozigoto) \\
+    \textbf{a} & $Aa$ (Heterozigoto) & $aa$ (Recessivo) \\
+  \end{tabular}
+\end{center}
+
+\subsection{Biologia Molecular: Dogma Central}
+\[
+  \text{DNA} \xrightarrow{\text{Transcrição}} \text{RNAm} \xrightarrow{\text{Tradução}} \text{Proteína}
+\]
+
+\subsection{Ecologia: Pirâmide Trófica de Energia}
+\begin{center}
+  \begin{tikzpicture}[scale=0.85]
+    \fill[green!20] (-2.6,0) -- (2.6,0) -- (2.0,0.65) -- (-2.0,0.65) -- cycle;
+    \fill[green!35] (-2.0,0.65) -- (2.0,0.65) -- (1.4,1.3) -- (-1.4,1.3) -- cycle;
+    \fill[green!50] (-1.4,1.3) -- (1.4,1.3) -- (0.8,1.95) -- (-0.8,1.95) -- cycle;
+    \node[font=\footnotesize] at (0,0.32) {Produtores (100\%)};
+    \node[font=\footnotesize] at (0,0.97) {Consumidores 1º (10\%)};
+    \node[font=\footnotesize] at (0,1.62) {Consumidores 2º (1\%)};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Fisiologia Cardíaca: Traçado Esquemático de ECG (P--QRS--T)}
+\begin{center}
+  \begin{tikzpicture}[scale=0.9]
+    \draw[red!80!black, very thick] (0,0) -- (0.8,0) to[bend left=40] (1.2,0.25) to[bend left=40] (1.6,0)
+      -- (2.0,0) -- (2.15,-0.25) -- (2.35,1.5) -- (2.55,-0.45) -- (2.75,0)
+      -- (3.3,0) to[bend left=45] (3.9,0.4) to[bend left=45] (4.5,0) -- (5.3,0);
+    \node[above, font=\scriptsize] at (1.2,0.25) {P};
+    \node[above, font=\scriptsize] at (2.35,1.5) {R};
+    \node[above, font=\scriptsize] at (3.9,0.4) {T};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Neurociência: Potencial de Ação Neuronal}
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (5.0,0) node[right]{\footnotesize $t$ (ms)};
+    \draw[->] (0,-0.4) -- (0,2.2) node[above]{\footnotesize $V_m$ (mV)};
+    \draw[blue!80!black, very thick] (0,0.3) -- (0.8,0.3) -- (1.4,1.9) -- (2.1,0.05) to[bend right=25] (3.2,0.3) -- (4.6,0.3);
+    \node[right, font=\scriptsize] at (1.4,1.9) {Despolarização};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Farmacologia: Concentração Plasmática vs. Tempo}
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (5.0,0) node[right]{\footnotesize $t$ (h)};
+    \draw[->] (0,0) -- (0,2.1) node[above]{\footnotesize $C_p$};
+    \draw[purple!80!black, very thick, domain=0:4.8, samples=60] plot (\x, {3.2*(exp(-0.5*\x) - exp(-2.2*\x))});
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Microbiologia: Curva de Crescimento Bacteriano}
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (5.2,0) node[right]{\footnotesize $t$};
+    \draw[->] (0,0) -- (0,2.2) node[above]{\footnotesize $\log N$};
+    \draw[corTema, very thick] (0,0.2) -- (1.0,0.2) -- (2.4,1.7) -- (3.8,1.7) -- (4.9,0.7);
+    \node[font=\tiny] at (0.5,0.4) {Lag}; \node[font=\tiny] at (1.5,1.2) {Log};
+    \node[font=\tiny] at (3.1,1.9) {Estac.}; \node[font=\tiny] at (4.6,1.3) {Declínio};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Taxonomia: Cladograma Evolutivo Simples}
+\begin{center}
+  \begin{tikzpicture}[thick, scale=0.85]
+    \draw (0,0) -- (1,0) -- (2,1.2) node[right]{\footnotesize Mamíferos};
+    \draw (1,0) -- (2,-0.6) -- (3,0.1) node[right]{\footnotesize Aves};
+    \draw (2,-0.6) -- (3,-1.2) node[right]{\footnotesize Répteis};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Saúde Pública: Tabela de Classificação do IMC (OMS)}
+\begin{center}\small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{IMC ($\text{kg/m}^2$)} & \textbf{Classificação} \\ \midrule
+    $< 18{,}5$ & Baixo peso \\
+    $18{,}5$ -- $24{,}9$ & Eutrófico (Normal) \\
+    $25{,}0$ -- $29{,}9$ & Sobrepeso \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\subsection{Epidemiologia: Modelo Compartimental SIR}
+\[
+  \frac{dS}{dt} = -\beta S I, \qquad \frac{dI}{dt} = \beta S I - \gamma I, \qquad \frac{dR}{dt} = \gamma I
+\]
+
+% =========================================================================
+\section{Ciências Humanas, Sociais e Educação (Exemplos 31 a 40)}
+% =========================================================================
+
+\subsection{História: Linha do Tempo Vetorial}
+\begin{center}
+  \begin{tikzpicture}
+    \draw[->, very thick, corTema] (0,0) -- (11,0);
+    \foreach \x/\ano/\ev in {1/1500/Descobrimento, 4/1822/Independência, 7/1889/República, 10/1988/Constituição} {
+      \fill[corSec] (\x,0) circle (3pt);
+      \node[above=4pt, font=\footnotesize\bfseries] at (\x,0) {\ano};
+      \node[below=4pt, font=\scriptsize] at (\x,0) {\ev};
+    }
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Geografia: Rosa dos Ventos Vetorial}
+\begin{center}
+  \begin{tikzpicture}[scale=0.7]
+    \draw[fill=corTema!20] (0,1.5) -- (0.3,0.3) -- (1.5,0) -- (0.3,-0.3) -- (0,-1.5) -- (-0.3,-0.3) -- (-1.5,0) -- (-0.3,0.3) -- cycle;
+    \node[above] at (0,1.5) {\footnotesize\textbf{N}}; \node[below] at (0,-1.5) {\footnotesize\textbf{S}};
+    \node[right] at (1.5,0) {\footnotesize\textbf{L}}; \node[left] at (-1.5,0) {\footnotesize\textbf{O}};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Demografia: Pirâmide Etária Esquemática}
+\begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \foreach \y/\w in {0/2.6, 0.5/2.3, 1.0/1.8, 1.5/1.2, 2.0/0.6} {
+      \fill[blue!50] (-\w,\y) rectangle (-0.05,\y+0.4);
+      \fill[red!45] (0.05,\y) rectangle (\w,\y+0.4);
+    }
+    \node[below, font=\scriptsize] at (-1.3,0) {Homens}; \node[below, font=\scriptsize] at (1.3,0) {Mulheres};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Filosofia: Silogismo e Tabela-Verdade}
+\begin{center}\small
+  \begin{tabular}{@{}cc|c@{}}
+    $p$ & $q$ & $p \rightarrow q$ \\ \midrule
+    V & V & V \\
+    V & F & F \\
+    F & V & V \\
+    F & F & V \\
+  \end{tabular}
+\end{center}
+
+\subsection{Sociologia / Psicologia: Pirâmide de Maslow}
+\begin{center}
+  \begin{tikzpicture}[scale=0.75]
+    \draw (0,2.5) -- (-2.5,0) -- (2.5,0) -- cycle;
+    \draw (-1.8,0.7) -- (1.8,0.7); \draw (-1.1,1.4) -- (1.1,1.4);
+    \node[font=\scriptsize] at (0,0.35) {Fisiológicas e Segurança};
+    \node[font=\scriptsize] at (0,1.05) {Sociais e Estima};
+    \node[font=\tiny] at (0,1.75) {Autorrealização};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Psicologia Comportamental: Fluxo Estímulo--Resposta}
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, b/.style={draw, rounded corners=3pt, fill=gray!8, inner sep=5pt, font=\footnotesize}]
+    \node[b] (S) {Estímulo ($S$)};
+    \node[b, right=1.0cm of S] (R) {Resposta ($R$)};
+    \node[b, right=1.0cm of R] (C) {Consequência ($C$)};
+    \draw[->] (S) -- (R); \draw[->] (R) -- (C);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Pedagogia: Degraus da Taxonomia de Bloom}
+\begin{center}
+  \begin{tikzpicture}[scale=0.75]
+    \foreach \i/\t in {0/Lembrar, 1/Entender, 2/Aplicar, 3/Analisar, 4/Avaliar, 5/Criar} {
+      \fill[corTema!20, draw=corTema] (\i*1.3, \i*0.35) rectangle (\i*1.3+1.25, \i*0.35+0.35);
+      \node[font=\tiny\bfseries] at (\i*1.3+0.62, \i*0.35+0.17) {\t};
+    }
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Arqueologia: Datação por Carbono-14}
+\[
+  N(t) = N_0 \left(\frac{1}{2}\right)^{t / t_{1/2}}, \qquad t_{1/2}(^{14}\text{C}) \approx 5730\text{ anos}
+\]
+
+\subsection{Ciência Política: Hemiciclo Parlamentar}
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \foreach \r in {1.0, 1.4, 1.8} {
+      \foreach \a in {10, 30, ..., 170} {
+        \fill[corTema!75] ({\r*cos(\a)},{\r*sin(\a)}) circle (2.5pt);
+      }
+    }
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Biblioteconomia: Ficha Catalográfica AACR2}
+\begin{center}\footnotesize
+  \fbox{\begin{minipage}{10cm}
+    \textbf{S677a} \quad Sobrenome, Fulano. Título do trabalho. Goiânia: IFG, 2026. 24 f. \hfill \textbf{CDD 621.3}
+  \end{minipage}}
+\end{center}
+
+% =========================================================================
+\section{Linguística, Artes, Música e Jogos (Exemplos 41 a 50)}
+% =========================================================================
+
+\subsection{Linguística: Árvore Sintática Gerativa}
+\begin{center}
+  \begin{tikzpicture}[
+    level distance=0.85cm,
+    level 1/.style={sibling distance=4.2cm},
+    level 2/.style={sibling distance=2.1cm},
+    every node/.style={font=\small}
+  ]
+    \node {Oração (S)}
+      child { node {SN} child { node {Det} child { node {\textit{O}} } } child { node {N} child { node {\textit{aluno}} } } }
+      child { node {SV} child { node {V} child { node {\textit{estudou}} } } child { node {SN} child { node {\textit{\LaTeX}} } } };
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Linguística: Glosa Interlinear Alinhada}
+\begin{center}\small
+  \begin{tabular}{@{}llll@{}}
+    \textit{The} & \textit{engineer} & \textit{designed} & \textit{circuits.} \\
+    \textsc{det} & engenheiro & projetou & circuitos \\
+  \end{tabular}
+\end{center}
+
+\subsection{Tradução: Texto Bilíngue Lado a Lado (\texttt{paracol})}
+\begin{paracol}{2}\small
+  \textbf{Português:} O \LaTeX\ automatiza a tipografia com rigor editorial.
+  \switchcolumn
+  \selectlanguage{english}
+  \textbf{English:} \LaTeX\ automates typesetting with editorial rigor.
+\end{paracol}
+\selectlanguage{brazil}
+
+\subsection{Fonética: Triângulo Vocálico}
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[gray, dashed] (-1.5,1.5) -- (1.5,1.5) -- (0,0) -- cycle;
+    \node[font=\small\bfseries] at (-1.5,1.5) {i}; \node[font=\small\bfseries] at (1.5,1.5) {u};
+    \node[font=\small\bfseries] at (-0.8,0.8) {e}; \node[font=\small\bfseries] at (0.8,0.8) {o};
+    \node[font=\small\bfseries] at (0,0) {a};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Literatura: Estrofe Poética Formatada}
+\begin{verse}\small\itshape
+  Entre linhas de código e papel,\\
+  nasce a forma precisa do pensar,\\
+  como o verso que encontra o seu lugar\\
+  sob a régua serena do pincel.
+\end{verse}
+
+\subsection{Teatro e Roteiro: Diálogo com Rubrica}
+\begin{quote}\small
+  \textbf{ALUNO} \textit{(apontando para a tela)}: Compilou sem nenhum erro!\\
+  \textbf{ORIENTADOR} \textit{(sorrindo)}: Agora é só gerar o PDF final.
+\end{quote}
+
+\subsection{Música: Pauta Vetorial (Escala de Dó Maior)}
+\begin{center}
+  \begin{tikzpicture}[scale=0.75]
+    \foreach \y in {0, 0.25, 0.5, 0.75, 1.0} { \draw[gray!80, thin] (0,\y) -- (8.8,\y); }
+    \draw[thick] (0,0) -- (0,1.0); \draw[thick] (4.4,0) -- (4.4,1.0); \draw[ultra thick] (8.8,0) -- (8.8,1.0);
+    \foreach \x/\y/\lbl in {1.0/0.0/C, 1.8/0.125/D, 2.6/0.25/E, 3.4/0.375/F, 5.2/0.5/G, 6.1/0.625/A, 7.0/0.75/B, 7.9/0.875/C'} {
+      \fill (\x,\y) ellipse (0.12 and 0.08); \draw (\x+0.1,\y) -- (\x+0.1,\y+0.75);
+      \node[below=6pt, font=\scriptsize\color{corTema}] at (\x,0) {\lbl};
+    }
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Música: Letra Cifrada Alinhada}
+\begin{center}
+  \cifra{C}{No} \LaTeX\ \cifra{Am}{tudo} se \cifra{F}{alinha} com \cifra{G7}{precisão} \cifra{C}{editorial.}
+\end{center}
+
+\subsection{Xadrez: Tabuleiro Algébrico (\texttt{Df7\#})}
+\begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \foreach \x in {0,1,2,3} { \foreach \y in {0,1,2,3} {
+      \pgfmathtruncatemacro{\cor}{mod(\x+\y,2)}
+      \ifnum\cor=0 \fill[gray!30] (\x,\y) rectangle (\x+1,\y+1); \fi
+    }}
+    \draw[thick] (0,0) rectangle (4,4);
+    \node[font=\footnotesize\bfseries] at (2.5,3.5) {Rg8};
+    \node[font=\footnotesize\bfseries, red!80!black] at (1.5,2.5) {Df7\#};
+    \node[font=\footnotesize\bfseries, blue!80!black] at (0.5,0.5) {Be5};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Teoria dos Jogos: Dilema do Prisioneiro}
+\begin{center}\small
+  \begin{tabular}{@{}l|cc@{}}
+    \textbf{Jogador 1 / 2} & \textbf{Cooperar} & \textbf{Trair} \\ \hline
+    \textbf{Cooperar} & $(-1,-1)$ & $(-3,0)$ \\
+    \textbf{Trair}    & $(0,-3)$  & $(-2,-2)$ \\
+  \end{tabular}
+\end{center}
+
+% =========================================================================
+\section{Direito, Economia, Gestão e Comunicação (Exemplos 51 a 60)}
+% =========================================================================
+
+\subsection{Direito: Artigos, Parágrafos e Incisos}
+\begin{quote}\small
+  \textbf{Art. 1º} A formatação normativa mantém uniformidade.\\
+  \textbf{§ 1º} Observa-se, nos incisos: \textbf{I --} clareza técnica; \textbf{II --} citação com recuo.
+\end{quote}
+
+\subsection{Direito: Fluxograma Processual Simples}
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, b/.style={draw, rectangle, fill=blue!5, inner sep=4pt, font=\scriptsize}]
+    \node[b] (p) {Petição Inicial}; \node[b, right=0.6cm of p] (c) {Contestação};
+    \node[b, right=0.6cm of c] (s) {Sentença}; \node[b, right=0.6cm of s] (r) {Recurso};
+    \draw[->] (p) -- (c); \draw[->] (c) -- (s); \draw[->] (s) -- (r);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Economia: Juros Compostos e VPL}
+\[
+  M = C(1 + i)^n, \qquad \text{VPL} = \sum_{t=0}^{n} \frac{FC_t}{(1 + \text{TMA})^t}
+\]
+
+\subsection{Microeconomia: Ponto de Equilíbrio (Oferta $\times$ Demanda)}
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (4.2,0) node[right]{\footnotesize $Q$};
+    \draw[->] (0,0) -- (0,2.6) node[above]{\footnotesize $P$};
+    \draw[blue!80!black, very thick] (0.4,0.4) -- (3.6,2.2) node[right]{\footnotesize Oferta};
+    \draw[red!80!black, very thick] (0.4,2.2) -- (3.6,0.4) node[right]{\footnotesize Demanda};
+    \fill (2.0,1.3) circle (2.5pt) node[above=4pt]{\footnotesize Equilíbrio};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Contabilidade: Balanço Patrimonial Simplificado}
+\begin{center}\small
+  \begin{tabular}{@{}lr|lr@{}}
+    \toprule
+    \textbf{Ativo} & \textbf{Valor} & \textbf{Passivo + PL} & \textbf{Valor} \\ \midrule
+    Caixa / Bancos & R\$ 50.000 & Fornecedores & R\$ 30.000 \\
+    Equipamentos   & R\$ 80.000 & Patrimônio Líq. & R\$ 100.000 \\
+    \midrule
+    \textbf{Total} & \textbf{R\$ 130.000} & \textbf{Total} & \textbf{R\$ 130.000} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\subsection{Gestão de Projetos: Diagrama de Gantt}
+\begin{center}
+  \begin{tikzpicture}[xscale=0.95, yscale=0.45]
+    \draw[gray!60] (0,0) rectangle (6,3.2);
+    \node[left, font=\scriptsize] at (-0.1,2.5) {Planejamento}; \fill[corTema!80] (0.1,2.2) rectangle (2.2,2.8);
+    \node[left, font=\scriptsize] at (-0.1,1.5) {Execução};     \fill[corSec!85] (1.8,1.2) rectangle (4.8,1.8);
+    \node[left, font=\scriptsize] at (-0.1,0.5) {Entrega};      \fill[orange!85!black] (4.4,0.2) rectangle (5.9,0.8);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Engenharia de Produção: Diagrama de Ishikawa (Espinha de Peixe)}
+\begin{center}
+  \begin{tikzpicture}[>=Latex, thick, scale=0.8]
+    \draw[->, ultra thick, corTema] (0,0) -- (6.2,0) node[right]{\footnotesize \textbf{Defeito}};
+    \draw (1.5,1.2) node[above]{\scriptsize Método} -- (2.2,0);
+    \draw (3.5,1.2) node[above]{\scriptsize Máquina} -- (4.2,0);
+    \draw (1.5,-1.2) node[below]{\scriptsize Material} -- (2.2,0);
+    \draw (3.5,-1.2) node[below]{\scriptsize Medição} -- (4.2,0);
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Administração: Matriz SWOT (F.O.F.A.)}
+\begin{center}\small
+  \begin{tabular}{@{}|p{5.5cm}|p{5.5cm}|@{}}
+    \hline
+    \textbf{Forças (Interno +)} & \textbf{Fraquezas (Interno --)} \\
+    Equipe técnica qualificada. & Dependência de fornecedor único. \\ \hline
+    \textbf{Oportunidades (Externo +)} & \textbf{Ameaças (Externo --)} \\
+    Crescimento de energia solar. & Oscilação cambial em insumos. \\ \hline
+  \end{tabular}
+\end{center}
+
+\subsection{Marketing: Funil de Conversão Vetorial}
+\begin{center}
+  \begin{tikzpicture}[scale=0.75]
+    \fill[blue!18] (-2.5,1.8) -- (2.5,1.8) -- (1.8,1.2) -- (-1.8,1.2) -- cycle;
+    \fill[blue!32] (-1.8,1.2) -- (1.8,1.2) -- (1.1,0.6) -- (-1.1,0.6) -- cycle;
+    \fill[blue!50] (-1.1,0.6) -- (1.1,0.6) -- (0.5,0.0) -- (-0.5,0.0) -- cycle;
+    \node[font=\scriptsize] at (0,1.5) {Visitantes (1000)};
+    \node[font=\scriptsize] at (0,0.9) {Leads (250)};
+    \node[font=\scriptsize] at (0,0.3) {Clientes (40)};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Gastronomia: Cartão de Receita Estruturado}
+\begin{quote}\small
+  \textbf{Café Coado de Bancada} --- \textit{Ingredientes:} 20\,g de café moído; 300\,mL de água a $92\,^\circ\text{C}$. \textit{Preparo:} umedeça o filtro, despeje a água em movimentos circulares por 2\,min e sirva.
+\end{quote}
+
+\end{document}

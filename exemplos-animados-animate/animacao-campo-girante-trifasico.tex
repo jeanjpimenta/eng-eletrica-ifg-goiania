@@ -1,0 +1,82 @@
+% =========================================================================
+% ANIMAÇÃO AVANÇADA EM PDF: CAMPO MAGNÉTICO GIRANTE TRIFÁSICO
+% Máquinas Elétricas -- Engenharia Elétrica (IFG Câmpus Goiânia)
+% Demonstra como 3 campos pulsantes defasados de 120 graus no tempo e no
+% espaço produzem um vetor resultante de módulo constante (1,5 Bm) girando!
+% ATENÇÃO: Abra no PdfCraft, Adobe Acrobat Reader ou Okular.
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{animate}
+
+\title{\textbf{Animação em PDF: Campo Magnético Girante Trifásico}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent
+Em um estator trifásico simétrico alimentado por correntes equilibradas, os campos individuais das fases $A$, $B$ e $C$ apenas pulsam em eixos fixos, mas sua soma vetorial gera um campo girante de amplitude constante:
+\[
+  \vec{B}_{\text{res}}(t) = \vec{B}_A(t) + \vec{B}_B(t) + \vec{B}_C(t)
+  \quad \Longrightarrow \quad
+  |\vec{B}_{\text{res}}| = \frac{3}{2} B_m \text{ (constante!)}
+\]
+\textit{(Abra este PDF no \textbf{PdfCraft}, \textbf{Adobe Acrobat Reader} ou \textbf{Okular} para reproduzir a animação.)}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{animateinline}[controls, loop, poster=first]{10}
+  \multiframe{25}{iAngle=0+15}{%
+    \begin{tikzpicture}[scale=1.15]
+      \useasboundingbox (-3.6,-3.4) rectangle (3.6,3.4);
+
+      % Estator (círculo guia)
+      \draw[gray!35, thick] (0,0) circle (2.4);
+      \draw[gray!50, dashed] (0,0) circle (1.6);
+
+      % Eixos fixos das 3 bobinas (0, 120, 240 graus)
+      \draw[gray!40, thin] (-2.6,0) -- (2.6,0);
+      \draw[gray!40, thin] ({-2.6*cos(120)},{-2.6*sin(120)}) -- ({2.6*cos(120)},{2.6*sin(120)});
+      \draw[gray!40, thin] ({-2.6*cos(240)},{-2.6*sin(240)}) -- ({2.6*cos(240)},{2.6*sin(240)});
+
+      % Rótulos das fases
+      \node[red!80!black, font=\footnotesize\bfseries] at (2.85,0) {Fase A};
+      \node[green!55!black, font=\footnotesize\bfseries] at ({2.95*cos(120)},{2.85*sin(120)}) {Fase B};
+      \node[blue!80!black, font=\footnotesize\bfseries] at ({2.95*cos(240)},{2.85*sin(240)}) {Fase C};
+
+      % Amplitudes instantâneas (Bm = 1.6)
+      \pgfmathsetmacro{\ba}{1.6*cos(\iAngle)}
+      \pgfmathsetmacro{\bb}{1.6*cos(\iAngle - 120)}
+      \pgfmathsetmacro{\bc}{1.6*cos(\iAngle - 240)}
+
+      % Componentes vetoriais pulsantes
+      \draw[->, red!80!black, thick] (0,0) -- ({\ba*cos(0)},{\ba*sin(0)});
+      \draw[->, green!55!black, thick] (0,0) -- ({\bb*cos(120)},{\bb*sin(120)});
+      \draw[->, blue!80!black, thick] (0,0) -- ({\bc*cos(240)},{\bc*sin(240)});
+
+      % Vetor resultante girante: módulo = 1.5 * 1.6 = 2.4
+      \pgfmathsetmacro{\rx}{2.4*cos(\iAngle)}
+      \pgfmathsetmacro{\ry}{2.4*sin(\iAngle)}
+      \draw[->, black, ultra thick] (0,0) -- (\rx,\ry);
+      \fill[black] (\rx,\ry) circle (2.4pt);
+
+      % Caixa de leitura
+      \node[draw, fill=gray!5, rounded corners=3pt, anchor=south west, font=\small]
+        at (-3.4,-3.2) {$\omega t = \iAngle^\circ \ \vert\ |\vec{B}_{\text{res}}| = 1{,}5\,B_m$};
+    \end{tikzpicture}%
+  }%
+\end{animateinline}
+\end{center}
+
+\end{document}

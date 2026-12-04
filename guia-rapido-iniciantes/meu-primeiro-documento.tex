@@ -1,0 +1,38 @@
+% =========================================================================
+% MEU PRIMEIRO DOCUMENTO EM LATEX (EXEMPLO MÍNIMO DE 20 LINHAS)
+% Mostra que você NÃO precisa de nada complicado para começar!
+% =========================================================================
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\title{\textbf{Meu Primeiro Documento em \LaTeX}}
+\author{Seu Nome -- Engenharia Elétrica (IFG Goiânia)}
+\date{\today}
+
+\begin{document}
+\sloppy
+
+\maketitle
+
+\section{Introdução}
+Escrever em \LaTeX\ é muito simples: você digita o texto normal aqui e deixa uma linha em branco para iniciar um novo parágrafo.
+
+Para destacar uma palavra, usamos \textbf{negrito} ou \textit{itálico}.
+
+\section{Minha Primeira Equação}
+A famosa Lei de Ohm pode ser escrita no meio da linha como $V = R \cdot I$, ou destacada e numerada automaticamente pela Equação~\eqref{eq:ohm}:
+
+\begin{equation}
+  P = V \cdot I = R \cdot I^2 = \frac{V^2}{R}
+  \label{eq:ohm}
+\end{equation}
+
+\section{Próximo Passo}
+Agora que você entendeu a estrutura básica (Preâmbulo antes de \texttt{\textbackslash begin\{document\}} e Corpo depois), você já está pronto para usar o \texttt{modelo-eletrica-ifg} nos seus relatórios de laboratório, IC e TCC!
+
+\end{document}
