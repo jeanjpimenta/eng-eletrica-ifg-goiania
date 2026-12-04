@@ -1,0 +1,26 @@
+\chapter{Introdução e Objetivos}
+\label{cap:introducao}
+
+Filtros passivos de primeira ordem são blocos fundamentais em sistemas de instrumentação, condicionamento de sinais e eletrônica analógica \cite{sedra2014microeletronica}. Este experimento tem como objetivo caracterizar, em bancada, a resposta em frequência de um filtro passa-baixas $RC$ e comparar as medições experimentais com o modelo teórico em regime permanente senoidal.
+
+\section{Fundamentação Teórica}
+\label{sec:teoria}
+
+Para o divisor de tensão formado por um resistor $R$ em série com um capacitor $C$, a função de transferência no domínio fasorial é dada pela Equação~\eqref{eq:funcao_transf}:
+
+\begin{equation}
+  \mathbf{H}(j\omega) = \frac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}} = \frac{1}{1 + j\omega R C}
+  \label{eq:funcao_transf}
+\end{equation}
+
+A magnitude do ganho em decibéis e a frequência de corte $f_c$ (ponto em que o ganho cai para $-3\text{ dB}$) são expressas pelas Equações~\eqref{eq:ganho_db} e~\eqref{eq:freq_corte}, respectivamente \cite{nilsson2016circuitos}:
+
+\begin{equation}
+  G_{\text{dB}}(f) = 20 \log_{10} |\mathbf{H}(j2\pi f)| = -10 \log_{10} \left[ 1 + \left(\frac{f}{f_c}\right)^2 \right]
+  \label{eq:ganho_db}
+\end{equation}
+
+\begin{equation}
+  f_c = \frac{1}{2\pi R C}
+  \label{eq:freq_corte}
+\end{equation}

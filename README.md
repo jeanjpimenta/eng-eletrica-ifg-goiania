@@ -10,6 +10,7 @@ Repositório de apoio para a palestra **"Domine o LaTeX na Engenharia Elétrica:
 | `modelo-eletrica-ifg/` | Modelo didático para **TCC, IC e Relatórios** baseado na `classe-ifg` | [README do Modelo IFG](modelo-eletrica-ifg/README.md) |
 | `modelos-cv-latex/` | 5 modelos prontos de **Currículos (CVs)** (ATS, Sidebar, Acadêmico e com Foto) | [README dos Currículos](modelos-cv-latex/README.md) |
 | `exemplos-engenharia-eletrica/` | Circuitos (`CircuiTikZ`), Bode/ondas (`pgfplots`), controle e `siunitx` | [README dos Exemplos](exemplos-engenharia-eletrica/README.md) |
+| `exemplo-relatorio-lab/` | Exemplo pronto de **Relatório de Laboratório** usando `[relatorio]` em dupla | [README do Relatório](exemplo-relatorio-lab/README.md) |
 | `guia-organizacao-tcc/` | Guia completo (MD + PDF) de pastas, arquivos e ciclo de vida do TCC | [Guia de Organização](guia-organizacao-tcc/GUIA-ORGANIZACAO-TCC.md) |
 | `classe-ifg-main/` | Repositório original da `classe-ifg` (referência intacta) | [README original](classe-ifg-main/README.md) |
 

@@ -1,0 +1,67 @@
+\chapter{Resultados e Discussões}
+\label{cap:resultados}
+
+Os valores medidos no osciloscópio estão reunidos na Tabela~\ref{tab:dados_bancada}, juntamente com os ganhos teóricos calculados pela Equação~\eqref{eq:ganho_db}.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \caption{Comparação entre ganho teórico e medido ($V_{\text{in,pico}} = \qty{5.00}{\volt}$).}
+  \label{tab:dados_bancada}
+  \begin{tabular}{@{}S[table-format=5.0] S[table-format=1.2] S[table-format=3.2] S[table-format=3.2]@{}}
+    \toprule
+    {\textbf{Frequência (\unit{\hertz})}} & {\textbf{$V_{\text{out}}$ (\unit{\volt})}} & {\textbf{Teórico (dB)}} & {\textbf{Medido (dB)}} \\
+    \midrule
+    100   & 4.98 & -0.02 & -0.03 \\
+    500   & 4.78 & -0.41 & -0.39 \\
+    1000  & 4.25 & -1.45 & -1.41 \\
+    1600  & 3.57 & -3.03 & -2.93 \\
+    3000  & 2.38 & -6.58 & -6.45 \\
+    5000  & 1.56 & -10.36 & -10.12 \\
+    10000 & 0.81 & -16.07 & -15.81 \\
+    20000 & 0.41 & -22.01 & -21.72 \\
+    \bottomrule
+  \end{tabular}
+  \fontetab{Dados obtidos em bancada pelos autores}
+\end{table}
+
+A Figura~\ref{fig:bode_comparacao} apresenta a curva teórica contínua em escala logarítmica sobreposta aos pontos experimentais coletados. Observa-se excelente aderência entre teoria e prática, com atenuação assintótica de aproximadamente $-20\text{ dB/década}$ após a frequência de corte.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{semilogxaxis}[
+      width=0.88\textwidth,
+      height=6.2cm,
+      xlabel={Frequência $f$ (\unit{\hertz})},
+      ylabel={Ganho $G_{\text{dB}}$ (dB)},
+      xmin=80, xmax=25000,
+      ymin=-25, ymax=2,
+      grid=both,
+      major grid style={gray!45},
+      minor grid style={gray!15},
+      legend pos=south west
+    ]
+      % Curva teórica nominal (fc = 1591.5 Hz)
+      \addplot[blue!80!black, very thick, domain=80:25000, samples=120]
+        {-10*log10(1 + (x/1591.5)^2)};
+      \addlegendentry{Modelo Teórico ($f_c = \qty{1591.5}{\hertz}$)}
+
+      % Pontos experimentais medidos
+      \addplot[red!85!black, only marks, mark=*, mark size=2.4pt] coordinates {
+        (100, -0.03)
+        (500, -0.39)
+        (1000, -1.41)
+        (1600, -2.93)
+        (3000, -6.45)
+        (5000, -10.12)
+        (10000, -15.81)
+        (20000, -21.72)
+      };
+      \addlegendentry{Pontos Medidos em Bancada}
+    \end{semilogxaxis}
+  \end{tikzpicture}
+  \caption{Comparação entre o diagrama de Bode teórico e as medições experimentais.}
+  \label{fig:bode_comparacao}
+  \fontefig{Elaborada pelos autores via \texttt{pgfplots}}
+\end{figure}

@@ -1,0 +1,58 @@
+% =========================================================================
+% EXEMPLO DE RELATÓRIO DE LABORATÓRIO -- ENGENHARIA ELÉTRICA (IFG GOIÂNIA)
+% Demonstra o uso da opção [relatorio] da classe-ifg com trabalho em dupla,
+% circuito em CircuiTikZ, tabela com siunitx e gráfico comparativo em pgfplots.
+% =========================================================================
+\documentclass[relatorio]{formatacao/classe-ifg}
+
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[siunitx, RPvoltages]{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\sisetup{
+  output-decimal-marker = {,},
+  per-mode = symbol
+}
+
+\begin{document}
+
+% -------------------------------------------------------------------------
+% METADADOS DO RELATÓRIO (EM DUPLA)
+% -------------------------------------------------------------------------
+\autor{Ana Clara Oliveira}
+\sautor{Bruno Henrique Silva}
+
+\titulo{Análise Experimental da Resposta em Frequência de um Filtro Passa-Baixas RC}
+
+\tipocurso{Bacharelado}
+\curso{Engenharia Elétrica}
+\disciplina{Laboratório de Circuitos Elétricos II}
+
+\campus{Goiânia}
+\dia{04}
+\mes{12}
+\ano{2026}
+
+\orientador{Prof. Fábio Marques}
+\unidade{Departamento IV - IFG / Câmpus Goiânia}
+
+% -------------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS (a classe ajusta automaticamente para [relatorio])
+% -------------------------------------------------------------------------
+\capa
+\rosto
+\tabelas[fig,tab]
+
+% -------------------------------------------------------------------------
+% SEÇÕES / CAPÍTULOS DO RELATÓRIO
+% -------------------------------------------------------------------------
+\input{./tex/01-introducao}
+\input{./tex/02-materiais-metodos}
+\input{./tex/03-resultados}
+\input{./tex/04-conclusao}
+
+\bibliografia
+
+\end{document}

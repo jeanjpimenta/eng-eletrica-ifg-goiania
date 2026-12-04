@@ -1,0 +1,33 @@
+\chapter{Materiais e Métodos}
+\label{cap:materiais}
+
+\section{Equipamentos e Componentes Utilizados}
+\begin{itemize}
+  \item Gerador de funções (onda senoidal, amplitude ajustada em $V_{\text{in,pico}} = \qty{5.0}{\volt}$);
+  \item Osciloscópio digital de 2 canais para medição simultânea de $v_{\text{in}}(t)$ e $v_{\text{out}}(t)$;
+  \item Multímetro digital de bancada (medição real dos componentes);
+  \item Resistor nominal $R = \qty{1.0}{\kilo\ohm}$ ($\pm 5\%$, valor medido: \qty{994}{\ohm});
+  \item Capacitor de poliéster nominal $C = \qty{100}{\nano\farad}$ ($\pm 10\%$, valor medido: \qty{98.2}{\nano\farad});
+  \item Matriz de contatos (\textit{protoboard}) e cabos BNC/jacaré.
+\end{itemize}
+
+\section{Montagem Experimental}
+
+O circuito foi montado conforme o esquemático da Figura~\ref{fig:circuito_ensaio}. Utilizando os valores nominais, a frequência de corte teórica calculada pela Equação~\eqref{eq:freq_corte} é $f_{c,\text{nom}} = \qty{1591.5}{\hertz}$ (e com os valores medidos em multímetro, $f_{c,\text{real}} = \qty{1630.6}{\hertz}$).
+
+\begin{figure}[!ht]
+  \centering
+  \begin{circuitikz}[american, scale=1.0]
+    \draw (0,0) to[sV, v={$v_{\text{in}}(t)$}] (0,2.8)
+                to[R, l={$R = 1\text{ k}\Omega$}] (3.5,2.8)
+                -- (5.5,2.8) node[right]{$v_{\text{out}}(t)$};
+    \draw (3.5,2.8) to[C, l={$C = 100\text{ nF}$}, *-*] (3.5,0);
+    \draw (0,0) -- (5.5,0);
+    \draw (0,0) node[ground]{};
+  \end{circuitikz}
+  \caption{Esquemático do filtro passa-baixas RC montado em bancada.}
+  \label{fig:circuito_ensaio}
+  \fontefig{Elaborada pelos autores via \texttt{CircuiTikZ}}
+\end{figure}
+
+Foram aplicadas frequências entre \qty{100}{\hertz} e \qty{20}{\kilo\hertz}, registrando-se a tensão de pico na saída em cada ponto para o cálculo do ganho experimental.
