@@ -21,9 +21,19 @@ Repositório de apoio para a palestra **"Domine o LaTeX na Engenharia Elétrica:
 2. **No seu computador (Local):**
    - **Windows:** instale o [MiKTeX](https://miktex.org/download) (marque *"Always install missing packages on-the-fly"*).
    - **Linux / macOS:** instale o [TeX Live](https://tug.org/texlive) (`sudo apt install texlive-full` no Ubuntu/Debian) ou [MacTeX](https://tug.org/mactex).
-   - **Editor / IDE:** use o **ForjaTeX IDE** (com **ForjaTikZ** para figuras) ou o **VS Code** com a extensão **LaTeX Workshop**.
+   - **Editor / IDE:** use o **[ForjaTeX IDE](https://forjatex.com.br)** (com **ForjaTikZ** para figuras) ou o **VS Code** com a extensão **LaTeX Workshop**.
 3. **Clonando com Git:**
    ```bash
    git clone https://github.com/jeanjpimenta/eng-eletrica-ifg-goiania.git
    ```
    *(O arquivo `.gitignore` já está configurado para ignorar arquivos temporários de compilação e o `.code-workspace`.)*
+
+---
+
+## Ecossistema ForjaTeX (Recomendado)
+
+O **[ForjaTeX App Suite](https://forjatex.com.br)** ([GitHub](https://github.com/jeanjpimenta/forjatex-suite)) é uma suíte desktop gratuita, *open-source* (GPL v3.0) e *offline-first* para Windows (`.exe` / `.msi`) e Linux (`.deb` / `.AppImage`), integrada ao MiKTeX e ao TeX Live:
+
+- **ForjaTeX IDE:** editor LaTeX moderno com preview de PDF e SyncTeX bidirecional, estúdio visual de tabelas (`booktabs`), assistente de matrizes e fórmulas, autocomplete inteligente para `\cite` e `\label`, corretor ortográfico em português, importação direta de `.zip` do Overleaf e integração com Git.
+- **ForjaTikZ:** estúdio interativo para criação visual de diagramas em **TikZ** e gráficos científicos em **PGFPlots** com exportação limpa para `.tex`.
+- **ForjaBib & ForjaBeam / ForjaSlide:** ferramentas complementares para gerenciamento de referências BibTeX/ABNT e apresentações em Beamer.
