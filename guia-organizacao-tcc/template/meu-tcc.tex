@@ -1,0 +1,91 @@
+% =========================================================================
+% TEMPLATE LIMPO DE TCC / IC / RELATÓRIO -- ENGENHARIA ELÉTRICA (IFG)
+% Copie esta pasta "template/" para o seu projeto e preencha seus dados!
+% =========================================================================
+
+\immediate\write18{makeindex -s nomencl.ist -o "\jobname.nls" "\jobname.nlo"}
+
+% Escolha o tipo de documento:
+%   [tcc]           -> Trabalho de Conclusão de Curso
+%   [qualificacaot] -> Qualificação de TCC
+%   [preprojetot]   -> Pré-projeto de TCC ou Iniciação Científica (IC)
+%   [relatorio]     -> Relatório de disciplina / laboratório
+\documentclass[tcc]{formatacao/classe-ifg}
+
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{circuitikz}
+
+\hyphenation{en-ge-nha-ri-a e-lé-tri-ca}
+
+\begin{document}
+
+% -------------------------------------------------------------------------
+% 1. PREENCHA SEUS DADOS
+% -------------------------------------------------------------------------
+\autor{Seu Nome Completo}
+%\sautor{Segundo Autor (se houver)}
+%\tautor{Terceiro Autor (se houver)}
+
+\titulo{Título do Seu Trabalho}
+%\subtitulo{Subtítulo (descomente se houver)}
+
+\tipocurso{Bacharelado}
+\curso{Engenharia Elétrica}
+\disciplina{Nome da Disciplina (apenas se usar [relatorio])}
+
+\campus{Goiânia}
+\dia{04}
+\mes{12}
+\ano{2026}
+
+\orientador{Prof. Dr. Nome do Orientador}
+\unidade{Departamento IV - IFG / Câmpus Goiânia}
+%\orientadora{Profa. Dra. Nome da Orientadora}
+
+%\pcoorientador{Prof. Me. Nome do Coorientador}
+%\unidadepco{Departamento IV - IFG / Câmpus Goiânia}
+
+% -------------------------------------------------------------------------
+% 2. ELEMENTOS PRÉ-TEXTUAIS (edite os arquivos na pasta "pre/")
+% -------------------------------------------------------------------------
+\capa
+\termo
+\rosto
+% Após defesa e correção, encaminhar da capa ao sumário para bib.goiania@ifg.edu.br
+% solicitando a ficha catalográfica oficial e substituir o arquivo "ficha.pdf"
+\ficha
+\aprovacao
+\cdedicatoria
+\cagradecimentos
+\cepigrafe
+\cresumo
+\cabstract
+
+% -------------------------------------------------------------------------
+% 3. SUMÁRIO E LISTAS AUTOMÁTICAS
+% Opções: fig, tab, qua, alg, cod, sig, sim (ou [] para apenas Sumário)
+% -------------------------------------------------------------------------
+\tabelas[fig,tab,cod,sig]
+
+% -------------------------------------------------------------------------
+% 4. CAPÍTULOS DO TRABALHO (edite os arquivos na pasta "tex/")
+% -------------------------------------------------------------------------
+\input{./tex/01-introducao}
+\input{./tex/02-fundamentacao}
+\input{./tex/03-metodologia}
+\input{./tex/04-resultados}
+\input{./tex/05-conclusao}
+
+% -------------------------------------------------------------------------
+% 5. BIBLIOGRAFIA AUTOMÁTICA EM ABNT (edite "bib/bibliografia.bib")
+% -------------------------------------------------------------------------
+\bibliografia
+
+% Descomente caso utilize Apêndices ou Anexos:
+%\apendices
+%\input{./apendices/apendI}
+%\anexos
+%\input{./anexos/anexoI}
+
+\end{document}

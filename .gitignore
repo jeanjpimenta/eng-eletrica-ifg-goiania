@@ -1,0 +1,36 @@
+# Workspace e IDE (VS Code / Antigravity)
+00IFG.code-workspace
+*.code-workspace
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos auxiliares de compilação LaTeX / Beamer / BibTeX
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.gz
+*.ilg
+*.ind
+*.idx
+*.loa
+*.loc
+*.lof
+*.log
+*.loq
+*.lot
+*.nav
+*.nlo
+*.nls
+*.out
+*.sim
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv

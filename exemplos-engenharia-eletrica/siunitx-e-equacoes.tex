@@ -1,0 +1,105 @@
+% =========================================================================
+% UNIDADES DO SI (SIUNITX) E EQUAÇÕES PRONTAS DE ENGENHARIA ELÉTRICA
+% Engenharia Elétrica -- IFG Câmpus Goiânia
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{siunitx}
+
+% Configuração brasileira (vírgula decimal)
+\sisetup{
+  output-decimal-marker = {,},
+  per-mode = symbol
+}
+
+\title{\textbf{Unidades do SI (\texttt{siunitx}) e Equações de Engenharia Elétrica}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+% -------------------------------------------------------------------------
+% 1. FORMATAÇÃO DE UNIDADES NO SI
+% -------------------------------------------------------------------------
+\section*{1. Formatação Profissional de Unidades (\texttt{siunitx})}
+O pacote \texttt{siunitx} garante espaçamento correto, fontes não-itálicas para unidades e alinhamento automático pela vírgula em tabelas:
+\begin{itemize}
+  \item Tensão e frequência da rede: \qty{220}{\volt} em \qty{60}{\hertz}.
+  \item Componentes passivos: $R = \qty{4.7}{\kilo\ohm}$, $L = \qty{15}{\milli\henry}$ e $C = \qty{100}{\micro\farad}$.
+  \item Fasores em notação polar: $\dot{V} = \qty{127}{\volt}\angle\ang{-120}$.
+  \item Velocidade angular: $\omega = \qty{377}{\radian\per\second}$.
+\end{itemize}
+
+\begin{table}[!ht]
+  \centering
+  \caption{Alinhamento automático pela vírgula decimal com coluna tipo \texttt{S}.}
+  \begin{tabular}{@{}l S[table-format=4.2] S[table-format=2.3]@{}}
+    \toprule
+    \textbf{Ensaio} & {\textbf{Potência Ativa (\unit{\watt})}} & {\textbf{Corrente (\unit{\ampere})}} \\
+    \midrule
+    Carga Leve   & 125.40  & 0.570 \\
+    Carga Média  & 890.5   & 4.05  \\
+    Carga Plena  & 2450.75 & 11.14 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% -------------------------------------------------------------------------
+% 2. EQUAÇÕES CLÁSSICAS PRONTAS PARA COPIAR
+% -------------------------------------------------------------------------
+\section*{2. Equações Clássicas de Engenharia Elétrica}
+
+\noindent\textbf{Potência Complexa e Fator de Potência:}
+\begin{equation}
+  \mathbf{S} = \mathbf{V}\mathbf{I}^* = P + jQ, \qquad \text{FP} = \cos\varphi = \frac{P}{|\mathbf{S}|}
+\end{equation}
+
+\noindent\textbf{Transformada de Laplace (Domínio $s$):}
+\begin{equation}
+  \mathcal{L}\{f(t)\} = F(s) = \int_{0^-}^{\infty} f(t) e^{-st}\,dt
+\end{equation}
+
+\noindent\textbf{Valor Eficaz (RMS) de uma grandeza periódica:}
+\begin{equation}
+  V_{\text{rms}} = \sqrt{\frac{1}{T}\int_{0}^{T} v^2(t)\,dt}
+\end{equation}
+
+\noindent\textbf{Equações de Maxwell (Forma Diferencial):}
+\begin{align}
+  \nabla \cdot \mathbf{D} &= \rho_v & \nabla \cdot \mathbf{B} &= 0 \\
+  \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} & \nabla \times \mathbf{H} &= \mathbf{J} + \frac{\partial \mathbf{D}}{\partial t}
+\end{align}
+
+\noindent\textbf{Equações de Maxwell (Forma Integral):}
+\begin{align}
+  \oint_{S} \mathbf{D} \cdot d\mathbf{S} &= \int_{V} \rho_v \, dV = Q_{\text{env}}
+  & \oint_{S} \mathbf{B} \cdot d\mathbf{S} &= 0 \\[6pt]
+  \oint_{C} \mathbf{E} \cdot d\mathbf{l} &= -\frac{d}{dt} \int_{S} \mathbf{B} \cdot d\mathbf{S}
+  & \oint_{C} \mathbf{H} \cdot d\mathbf{l} &= \int_{S} \mathbf{J} \cdot d\mathbf{S} + \frac{d}{dt} \int_{S} \mathbf{D} \cdot d\mathbf{S}
+\end{align}
+
+\noindent\textbf{Relações Tensão--Corrente em Indutor e Capacitor:}
+\begin{equation}
+  v_L(t) = L \frac{di_L(t)}{dt}, \qquad i_C(t) = C \frac{dv_C(t)}{dt}
+\end{equation}
+
+\noindent\textbf{Frequência de Ressonância RLC e Transformador Ideal:}
+\begin{equation}
+  f_0 = \frac{1}{2\pi\sqrt{LC}}, \qquad \frac{V_1}{V_2} = \frac{N_1}{N_2} = \frac{I_2}{I_1}
+\end{equation}
+
+\noindent\textbf{Série de Fourier (Análise de Harmônicos):}
+\begin{equation}
+  f(t) = a_0 + \sum_{n=1}^{\infty} \left[ a_n \cos(n \omega_0 t) + b_n \sin(n \omega_0 t) \right]
+\end{equation}
+
+\end{document}

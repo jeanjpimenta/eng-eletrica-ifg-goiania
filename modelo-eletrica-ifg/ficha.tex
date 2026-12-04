@@ -1,0 +1,89 @@
+% =========================================================================
+% MODELO DE FICHA CATALOGRÁFICA (CATALOGAÇÃO NA PUBLICAÇÃO - CIP)
+% Engenharia Elétrica -- Instituto Federal de Goiás (IFG) / Câmpus Goiânia
+% =========================================================================
+% COMO FUNCIONA A FICHA CATALOGRÁFICA NA CLASSE-IFG?
+%
+% 1. A classe-ifg NÃO gera a ficha automaticamente a partir dos dados de
+%    "modelo-eletrica.tex". Em vez disso, o comando \ficha embute o arquivo
+%    externo "ficha.pdf" (presente na raiz do projeto) logo após a folha
+%    de rosto, apenas nos modos [tcc], [monografia], [dissertacao] e [tese].
+%
+% 2. IMPORTANTE PARA O ALUNO (VERSÃO FINAL DO TCC):
+%    Este arquivo gera uma ficha ILUSTRATIVA para o modelo didático.
+%    Na entrega final do seu TCC, você NÃO deve usar uma ficha inventada:
+%    solicite a ficha oficial ao(à) bibliotecário(a) do seu câmpus
+%    (via SUAP -> Ensino -> Biblioteca -> Ficha Catalográfica, ou pelo
+%    atendimento da Biblioteca do IFG Câmpus Goiânia) após a defesa e
+%    substitua o arquivo "ficha.pdf" pelo PDF oficial recebido.
+%
+% 3. ESTRUTURA PADRÃO DA FICHA (AACR2 / ABNT):
+%    - Canto superior esquerdo: Código Cutter-Sanborn (letra do sobrenome
+%      do autor + número da tabela Cutter + inicial do título em minúscula).
+%    - Corpo central (caixa de 12,5 cm x 7,5 cm):
+%      * Entrada do autor (Sobrenome, Prenome).
+%      * Título : subtítulo / Autor. -- Local, Ano.
+%      * Descrição física (número de folhas : il. se houver figuras).
+%      * Nota de orientação e vínculo acadêmico (curso, instituição, ano).
+%      * Assuntos numerados (1., 2., ...) e entradas secundárias (I., II.).
+%    - Canto inferior direito: Classificação Decimal (CDD e/ou CDU).
+%      Para Engenharia Elétrica: CDD 621.3 | CDU 621.3(043.2).
+% =========================================================================
+
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage[top=2cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\vspace*{1.2cm}
+
+\begin{center}
+  \begin{minipage}{13cm}
+    \centering
+    Obs: Após defesa e correção, imprimir da capa ao sumário e entregar na biblioteca ou encaminhar email, solicitando a elaboração da Ficha Catalográfica\\[0.15cm]
+    email para orientação de elaboração da FICHA CATALOGRÁFICA\\
+    \href{mailto:bib.goiania@ifg.edu.br}{\texttt{bib.goiania@ifg.edu.br}} (biblioteca do IFG)
+  \end{minipage}
+\end{center}
+
+\vspace{1.2cm}
+
+\noindent\hspace{1.8cm}Modelo:
+
+\vspace{0.4cm}
+
+\begin{center}
+  \fbox{%
+    \begin{minipage}{12.5cm}
+      \vspace{0.35cm}
+      \begin{footnotesize}
+      \noindent
+      \begin{tabular}{@{}p{1.6cm}p{10.4cm}@{}}
+        % Código Cutter (ilustrativo para Sobrenome + "Análise...")
+        S677a &
+        Sobrenome, Fulano de Tal.\\
+        & \hspace{0.5cm} Análise de sistemas elétricos e modelagem matemática em \LaTeX\ : guia prático para TCC, iniciação científica e relatórios técnicos / Fulano de Tal Sobrenome. -- Goiânia, 2026.\\[0.15cm]
+        & \hspace{0.5cm} 24 f. : il.\\[0.15cm]
+        & \hspace{0.5cm} Orientador: Prof. Fábio Marques.\\
+        & \hspace{0.5cm} Trabalho de Conclusão de Curso (Bacharelado em Engenharia Elétrica) -- Instituto Federal de Goiás, Câmpus Goiânia, Departamento IV, 2026.\\[0.2cm]
+        & \hspace{0.5cm} 1. Engenharia elétrica. 2. Sistemas elétricos. 3. \LaTeX\ (Sistema de editoração). 4. Normalização de documentos. I. Marques, Fábio, orient. II. Instituto Federal de Goiás. Câmpus Goiânia. III. Título.\\[0.25cm]
+        & \hfill \textbf{CDD 621.3} \quad \textbf{CDU 621.3(043.2)}
+      \end{tabular}
+      \end{footnotesize}
+      \vspace{0.3cm}
+    \end{minipage}%
+  }
+
+  \vspace{0.5cm}
+  {\small Ficha catalográfica elaborada pelo responsável da Biblioteca Professor Jorge Félix de Souza,\\Instituto Federal de Educação, Ciência e Tecnologia de Goiás}
+\end{center}
+
+\end{document}

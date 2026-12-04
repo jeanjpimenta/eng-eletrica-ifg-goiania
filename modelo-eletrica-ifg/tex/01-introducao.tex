@@ -1,0 +1,25 @@
+\chapter{Introdução à Estrutura do \LaTeX}
+\label{cap:introducao}
+
+Este capítulo demonstra como organizar o texto acadêmico utilizando a classe \textsf{classe-ifg} \cite{gomes2020classeifg}, voltada para documentos do \sigla{IFG}{Instituto Federal de Educação, Ciência e Tecnologia de Goiás}. Diferente de editores visuais tradicionais (\textit{WYSIWYG}), no \LaTeX\ você separa o \textbf{conteúdo} da \textbf{formatação}: enquanto você escreve em texto puro, o compilador aplica automaticamente as regras da \citeonline{abnt14724} e da \citeonline{abnt6023}.
+
+\section{Como funciona um arquivo \texttt{.tex}}
+\label{sec:anatomia}
+
+Todo documento \LaTeX\ possui duas regiões principais no arquivo mestre (neste projeto, o arquivo \texttt{modelo-eletrica.tex}):
+
+\begin{enumerate}
+    \item \textbf{Preâmbulo:} vai do comando \verb|\documentclass{...}| até \verb|\begin{document}|. É aqui que escolhemos o tipo do documento (\texttt{tcc}, \texttt{preprojetot}, \texttt{qualificacaot} ou \texttt{relatorio}) e carregamos pacotes extras.
+    \item \textbf{Corpo do documento:} fica entre \verb|\begin{document}| e \verb|\end{document}|. Contém os metadados (autor, orientador, curso), os elementos pré-textuais, os capítulos importados via \verb|\input{...}| e a bibliografia.
+\end{enumerate}
+
+\section{Siglas, Citações e Referências Cruzadas}
+\label{sec:siglas_citacoes}
+
+Um dos maiores ganhos de produtividade na elaboração de um \sigla{TCC}{Trabalho de Conclusão de Curso} ou projeto de \sigla{IC}{Iniciação Científica} é a automação de listas e referências:
+
+\begin{itemize}
+    \item \textbf{Siglas automáticas:} ao escrever \verb|\sigla{CA}{Corrente Alternada}|, o \LaTeX\ exibe \sigla{CA}{Corrente Alternada} no texto e adiciona automaticamente a entrada na Lista de Abreviaturas e Siglas.
+    \item \textbf{Citações no texto:} o comando \verb|\citeonline{sadiku2013fundamentos}| produz ``\citeonline{sadiku2013fundamentos}'', ideal quando o autor é sujeito da frase. Já \verb|\cite{boylestad2012introducao}| produz a citação entre parênteses \cite{boylestad2012introducao}.
+    \item \textbf{Referências cruzadas:} usando os comandos \verb|\label| e \verb|\ref| (por exemplo, \verb|\label{cap:equacoes}|), você nunca precisa atualizar números de capítulos, figuras ou equações manualmente. Por exemplo, no Capítulo~\ref{cap:equacoes}, veremos como modelar circuitos e equações eletromagnéticas.
+\end{itemize}

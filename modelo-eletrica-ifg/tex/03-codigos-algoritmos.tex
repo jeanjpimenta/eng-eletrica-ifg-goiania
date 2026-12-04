@@ -1,0 +1,38 @@
+\chapter{Códigos-Fonte e Fluxo de Trabalho}
+\label{cap:codigos}
+
+Em trabalhos de Engenharia Elétrica, é comum desenvolver rotinas em Python, MATLAB ou C/C++ para simulação numérica, controle e sistemas embarcados. A classe \textsf{classe-ifg} já traz suporte nativo para inserção de códigos formatados e numerados automaticamente na Lista de Códigos.
+
+\section{Inserindo Códigos de Simulação}
+\label{sec:listagens}
+
+O Código~\ref{cod:bode_python} exemplifica o cálculo da frequência de corte e do ganho em decibéis de um filtro passa-baixas RC utilizando Python.
+
+\begin{codigo}[!ht]
+    \caption{Cálculo da resposta em frequência de um filtro RC em Python.}
+    \label{cod:bode_python}
+    \begin{lstlisting}[language=Python, basicstyle=\ttfamily\footnotesize, numbers=left, frame=single]
+import numpy as np
+
+R = 1e3        # Resistencia: 1 kOhm
+C = 100e-9     # Capacitancia: 100 nF
+fc = 1 / (2 * np.pi * R * C)
+print(f"Frequencia de corte: {fc:.2f} Hz")
+
+freqs = np.array([100, 500, fc, 5000, 10000])
+H = 1 / np.sqrt(1 + (freqs / fc)**2)
+ganho_db = 20 * np.log10(H)
+print("Ganho (dB):", np.round(ganho_db, 2))
+    \end{lstlisting}
+\end{codigo}
+
+\section{Boas Práticas com Overleaf e Git}
+\label{sec:git_overleaf}
+
+Como arquivos \texttt{.tex} são arquivos de texto simples, eles funcionam perfeitamente com sistemas de controle de versão como o \textbf{Git}. Isso permite:
+
+\begin{itemize}
+    \item Manter histórico completo de alterações sem precisar criar arquivos como \texttt{TCC\_final\_v2\_agora\_vai.docx};
+    \item Trabalhar em equipe em relatórios de laboratório dividindo os arquivos por seção na pasta \texttt{tex/};
+    \item Sincronizar projetos entre o computador local (VS Code + \LaTeX\ Workshop) e a nuvem (GitHub ou Overleaf).
+\end{itemize}

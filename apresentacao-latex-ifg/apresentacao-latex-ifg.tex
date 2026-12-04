@@ -1,0 +1,895 @@
+% =========================================================================
+% APRESENTAÇÃO BEAMER: LaTeX para Engenharia Elétrica (IFG - Câmpus Goiânia)
+% Tema customizado com a identidade visual do Instituto Federal de Goiás
+% =========================================================================
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{listings}
+\def\UrlBreaks{\do\/\do-\do_}
+
+% -------------------------------------------------------------------------
+% PALETA OFICIAL IFG
+% -------------------------------------------------------------------------
+\definecolor{ifgVerdeEscuro}{HTML}{00592D}
+\definecolor{ifgVerde}{HTML}{2F9E41}
+\definecolor{ifgVerdeClaro}{HTML}{EBF7ED}
+\definecolor{ifgVermelho}{HTML}{CD191E}
+\definecolor{ifgVermelhoClaro}{HTML}{FDECEC}
+\definecolor{ifgTexto}{HTML}{1F2937}
+\definecolor{ifgCinza}{HTML}{6B7280}
+\definecolor{ifgCodigoFundo}{HTML}{F8FAFC}
+\definecolor{ifgCodigoBorda}{HTML}{CBD5E1}
+
+% -------------------------------------------------------------------------
+% CONFIGURAÇÃO VISUAL DO TEMA BEAMER
+% -------------------------------------------------------------------------
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+% Cores gerais
+\setbeamercolor{normal text}{fg=ifgTexto, bg=white}
+\setbeamercolor{structure}{fg=ifgVerdeEscuro}
+\setbeamercolor{frametitle}{fg=white, bg=ifgVerdeEscuro}
+\setbeamercolor{title}{fg=ifgVerdeEscuro}
+\setbeamercolor{subtitle}{fg=ifgCinza}
+\setbeamercolor{author}{fg=ifgTexto}
+\setbeamercolor{institute}{fg=ifgCinza}
+\setbeamercolor{date}{fg=ifgCinza}
+
+% Blocos
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{bg=ifgVerdeEscuro, fg=white}
+\setbeamercolor{block body}{bg=ifgVerdeClaro, fg=ifgTexto}
+\setbeamercolor{block title alerted}{bg=ifgVermelho, fg=white}
+\setbeamercolor{block body alerted}{bg=ifgVermelhoClaro, fg=ifgTexto}
+\setbeamercolor{block title example}{bg=ifgVerde, fg=white}
+\setbeamercolor{block body example}{bg=ifgVerdeClaro, fg=ifgTexto}
+
+% Listas
+\setbeamertemplate{itemize item}{\color{ifgVerde}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{ifgVerdeEscuro}$\bullet$}
+\setbeamertemplate{enumerate items}[circle]
+\setbeamercolor{item projected}{bg=ifgVerde, fg=white}
+
+% Cabeçalho dos slides internos
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=1.15cm, dp=0.25cm, leftskip=0.6cm, rightskip=0.6cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+    \hfill%
+    \raisebox{-0.18cm}{\colorbox{white}{\includegraphics[height=0.68cm]{fig/logoIFG.pdf}}}%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  {\color{ifgVerde}\hrule height 2.2pt}%
+}
+
+% Rodapé limpo com número do slide
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth, ht=2.5ex, dp=1ex, leftskip=0.6cm]{author in head/foot}%
+      \color{ifgCinza}\scriptsize IFG -- Câmpus Goiânia \textbar\ Engenharia Elétrica -- \LaTeX\ para TCC, IC e Relatórios
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth, ht=2.5ex, dp=1ex, rightskip=0.6cm, right]{date in head/foot}%
+      \color{ifgVerdeEscuro}\scriptsize\textbf{\insertframenumber{} / \inserttotalframenumber}
+    \end{beamercolorbox}%
+  }%
+  \vskip2pt%
+}
+
+% Configuração de listagens de código
+\lstdefinestyle{latexstyle}{
+  language=[LaTeX]TeX,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{ifgVerdeEscuro}\bfseries,
+  commentstyle=\color{ifgCinza}\itshape,
+  stringstyle=\color{ifgVermelho},
+  backgroundcolor=\color{ifgCodigoFundo},
+  frame=single,
+  rulecolor=\color{ifgCodigoBorda},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  framexleftmargin=4pt,
+  framexrightmargin=4pt
+}
+\lstset{style=latexstyle}
+
+% Comando auxiliar para destacar código inline
+\newcommand{\cmd}[1]{\colorbox{ifgCodigoFundo}{\texttt{\color{ifgVerdeEscuro}#1}}}
+
+% -------------------------------------------------------------------------
+% METADADOS DA APRESENTAÇÃO
+% -------------------------------------------------------------------------
+\title{\textbf{Domine o \LaTeX\ na Engenharia Elétrica}}
+\subtitle{Guia Prático para TCC, Iniciação Científica e Relatórios no IFG}
+\author{Prof. Jean Pimenta}
+\institute{Instituto Federal de Goiás (IFG) -- Câmpus Goiânia\\Departamento IV -- Bacharelado em Engenharia Elétrica}
+\date{Dezembro de 2026}
+
+% =========================================================================
+% INÍCIO DA APRESENTAÇÃO
+% =========================================================================
+\begin{document}
+
+% -------------------------------------------------------------------------
+% SLIDE 1: CAPA
+% -------------------------------------------------------------------------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    % Faixa lateral esquerda nas cores do IFG
+    \fill[ifgVerdeEscuro] (current page.north west) rectangle ([xshift=0.55cm]current page.south west);
+    \fill[ifgVerde] ([xshift=0.55cm]current page.north west) rectangle ([xshift=0.72cm]current page.south west);
+    % Detalhe geométrico sutil no canto superior direito
+    \fill[ifgVerdeClaro] ([xshift=-4.5cm, yshift=-0.8cm]current page.north east) rectangle ([xshift=-0.8cm, yshift=-4.5cm]current page.north east);
+  \end{tikzpicture}
+
+  \begin{columns}[c]
+    \begin{column}{0.66\textwidth}
+      \vspace{0.3cm}
+      {\color{ifgVerde}\small\textbf{INSTITUTO FEDERAL DE GOIÁS -- CÂMPUS GOIÂNIA}}\\[0.4cm]
+      {\LARGE\color{ifgVerdeEscuro}\textbf{Domine o \LaTeX\ na Engenharia Elétrica}}\\[0.25cm]
+      {\large\color{ifgCinza}Guia Prático para TCC, Iniciação Científica e Relatórios com a \textsf{classe-ifg}}\\[0.8cm]
+      {\color{ifgTexto}\normalsize\textbf{Engenharia Elétrica -- Departamento IV}}\\[0.15cm]
+      {\color{ifgCinza}\small Dezembro de 2026}
+    \end{column}
+    \begin{column}{0.30\textwidth}
+      \centering
+      \includegraphics[width=0.78\textwidth]{fig/logo-ifg-vertical-goiania.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+}
+
+% -------------------------------------------------------------------------
+% SLIDE 2: ROTEIRO
+% -------------------------------------------------------------------------
+\begin{frame}{Roteiro da Apresentação}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. Por que usar \LaTeX?}
+        \begin{itemize}
+          \item Word vs. \LaTeX: foco no conteúdo
+          \item Automação de ABNT, equações e listas
+          \item Ferramentas: Overleaf vs. VS Code + MiKTeX
+        \end{itemize}
+      \end{block}
+      \vspace{0.3cm}
+      \begin{block}{2. Anatomia e Organização}
+        \begin{itemize}
+          \item Como um arquivo \texttt{.tex} funciona
+          \item Estrutura modular do \texttt{modelo-eletrica-ifg}
+          \item TCC, IC e Relatórios no mesmo modelo
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{3. Potencial na Engenharia Elétrica}
+        \begin{itemize}
+          \item Equações, fasores, matrizes e Maxwell
+          \item Circuitos vetoriais com TikZ
+          \item Tabelas científicas e códigos (Python/MATLAB)
+        \end{itemize}
+      \end{block}
+      \vspace{0.3cm}
+      \begin{block}{4. Fluxo Profissional}
+        \begin{itemize}
+          \item Referências cruzadas e BibTeX (ABNT)
+          \item Versionamento com Git e \texttt{.gitignore}
+          \item Checklist e armadilhas comuns
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 3: ORIGEM DOS NOMES TEX E LATEX
+% -------------------------------------------------------------------------
+\begin{frame}{Afinal, o que significam \TeX\ e \LaTeX?}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\TeX\ (Donald Knuth, 1978)}
+        \begin{itemize}
+          \item Criado por Donald Knuth ao escrever \textit{The Art of Computer Programming}, buscando excelência tipográfica para matemática.
+          \item Vem do grego $\tau\acute{\varepsilon}\chi\nu\eta$ (\textit{téchnē}): \textbf{``arte''} e \textbf{``técnica/ofício''} (mesma raiz de \textit{tecnologia}).
+          \item O \textbf{X} é a letra grega \textbf{Chi ($\chi$)} --- por isso se pronuncia \textbf{``téqui''} (e não ``tecs'').
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{\LaTeX\ (Leslie Lamport, 1984)}
+        \begin{itemize}
+          \item \textbf{La}mport + \textbf{\TeX} (pronuncia-se \textbf{``lá-téqui''} ou \textit{``lei-tek''}).
+          \item O \TeX\ puro é um motor de \textit{baixo nível} (como programar em Assembly).
+          \item O \LaTeX\ é uma camada de \textbf{alto nível} sobre o \TeX: você descreve a \textbf{estrutura lógica} (\cmd{\textbackslash chapter}, \cmd{\textbackslash begin\{equation\}}) e o motor cuida da tipografia.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  \centering
+  \textit{\color{ifgVerdeEscuro}``Em resumo: o \TeX\ é o motor tipográfico de precisão; o \LaTeX\ é a interface inteligente para escrevermos com ele.''}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 4: POR QUE LATEX?
+% -------------------------------------------------------------------------
+\begin{frame}{Por que abandonar a briga com a formatação?}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Editores Tradicionais (WYSIWYG)}
+        \begin{itemize}
+          \item Mover uma imagem desconfigura 15 páginas.
+          \item Numeração de equações e figuras quebra facilmente.
+          \item Formatar referências na ABNT manualmente consome horas.
+          \item Arquivos pesados travam com muitas figuras e equações.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{\LaTeX\ + \textsf{classe-ifg}}
+        \begin{itemize}
+          \item \textbf{Separação clara:} você escreve o texto; o compilador formata.
+          \item \textbf{Padrão IFG/ABNT pronto:} capa, folha de rosto, sumário e citações automáticas.
+          \item \textbf{Tipografia matemática imbatível:} fasores, integrais e matrizes perfeitos.
+          \item \textbf{Texto puro:} leve, estável e compatível com \textbf{Git}.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.4cm}
+  \centering
+  \textit{\color{ifgVerdeEscuro}``No \LaTeX, você gasta energia pensando na Engenharia, não ajustando margens.''}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 4: MUITO ALÉM DA ACADEMIA
+% -------------------------------------------------------------------------
+\begin{frame}{Muito além da Academia: Onde mais o \LaTeX\ é usado?}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Mercado, Indústria e Engenharia}
+        \begin{itemize}
+          \item \textbf{Currículos modernos (CVs):} layouts limpos, tipografia elegante e fáceis de atualizar.
+          \item \textbf{Manuais técnicos e datasheets:} documentação de equipamentos, placas e softwares.
+          \item \textbf{Relatórios automatizados:} scripts em Python gerando PDFs de ensaios e laudos em lote.
+          \item \textbf{Cartas e documentos oficiais:} padronização visual sem depender de editores pesados.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Publicações, Eventos e Ensino}
+        \begin{itemize}
+          \item \textbf{Artigos e Pôsteres:} padrões IEEE, Elsevier, SBC e congressos de Engenharia.
+          \item \textbf{Apresentações (Beamer):} esta apresentação foi 100\% feita em \LaTeX!
+          \item \textbf{Livros e Apostilas:} grande parte dos livros de Exatas e Engenharia é diagramada em \LaTeX.
+          \item \textbf{Provas e Listas:} geração de versões embaralhadas e diagramas nítidos.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 6: PACOTES PARA CURRÍCULOS (CVs)
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Pacotes para Currículos Profissionais (CVs)}
+  \begin{columns}[t]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Principais Pacotes / Classes}
+        \begin{itemize}
+          \item \textbf{\texttt{moderncv}:} clássico, limpo e muito aceito na indústria (compila com \texttt{pdflatex}).
+          \item \textbf{\texttt{altacv}:} layout moderno em 2 colunas com barra lateral de competências.
+          \item \textbf{\texttt{awesome-cv}:} design arrojado com ícones \texttt{fontawesome5} (usa \texttt{xelatex}).
+        \end{itemize}
+      \end{block}
+      \vspace{0.15cm}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{8}\selectfont]
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{green}
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{exampleblock}{Onde encontrar e como instalar}
+        \begin{itemize}
+          \item \textbf{CTAN:} \url{ctan.org/pkg/moderncv} e \url{ctan.org/pkg/altacv}.
+          \item \textbf{Modelos prontos:} \url{latextemplates.com}, \url{github.com/topics/latex-template} e \url{overleaf.com/latex/templates/tagged/cv}.
+          \item \textbf{MiKTeX (Windows):} instala automático (\textit{on-the-fly}) ou via \textit{MiKTeX Console} $\rightarrow$ \textit{Packages}.
+          \item \textbf{TeX Live:} \texttt{\color{ifgVerdeEscuro}tlmgr install moderncv altacv}
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 7: PACOTES PARA MANUAIS TÉCNICOS
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Pacotes para Manuais Técnicos e Documentação}
+  \begin{columns}[t]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Kit Essencial de Engenharia}
+        \begin{itemize}
+          \item \textbf{\texttt{tcolorbox}:} caixas estilizadas para alertas, notas de segurança e exemplos.
+          \item \textbf{\texttt{siunitx}:} formata unidades do SI com rigor (\texttt{\textbackslash SI\{220\}\{\textbackslash volt\}}, \texttt{\textbackslash SI\{60\}\{\textbackslash hertz\}}).
+          \item \textbf{\texttt{listings} / \texttt{minted}:} destaque de código (C, Python, VHDL, MATLAB).
+          \item \textbf{\texttt{circuitikz} + \texttt{booktabs}:} esquemáticos elétricos e tabelas de especificações.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Onde encontrar e como instalar}
+        \begin{itemize}
+          \item \textbf{CTAN:} \url{ctan.org/pkg/tcolorbox}, \texttt{siunitx}, \texttt{circuitikz}.
+          \item \textbf{Documentação:} rode \cmd{texdoc tcolorbox} no terminal para abrir o manual PDF.
+          \item \textbf{MiKTeX:} pesquise o nome do pacote no \textit{MiKTeX Console}.
+          \item \textbf{TeX Live:} \texttt{\color{ifgVerdeEscuro}tlmgr install tcolorbox siunitx circuitikz}
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 8: PACOTES PARA ARTIGOS E PÔSTERES
+% -------------------------------------------------------------------------
+\begin{frame}{Pacotes e Classes para Artigos e Pôsteres}
+  \small
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Artigos Científicos}
+        \begin{itemize}
+          \item \textbf{\texttt{IEEEtran}:} classe oficial do IEEE (2 colunas) --- padrão ouro em Engenharia Elétrica!
+          \item \textbf{\texttt{elsarticle}:} classe oficial da editora Elsevier.
+          \item \textbf{\texttt{abntex2}:} artigos e relatórios no padrão ABNT nacional.
+        \end{itemize}
+      \end{block}
+      \vspace{0.08cm}
+      \begin{block}{Pôsteres (A0 / A1)}
+        \begin{itemize}
+          \item \textbf{\texttt{tikzposter}:} blocos modernos em TikZ.
+          \item \textbf{\texttt{beamerposter}:} sintaxe do Beamer em folha grande.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Onde encontrar e como instalar}
+        \begin{itemize}
+          \item \textbf{CTAN:} \url{ctan.org/pkg/ieeetran}, \url{ctan.org/pkg/tikzposter}, \url{ctan.org/pkg/beamerposter}.
+          \item \textbf{Templates:} \url{template-selector.ieee.org} (oficial IEEE), \url{latextemplates.com} e \url{overleaf.com/latex/templates}.
+          \item \textbf{MiKTeX:} instalação automática ao usar \texttt{\textbackslash documentclass\{IEEEtran\}}.
+          \item \textbf{TeX Live:} \texttt{\color{ifgVerdeEscuro}tlmgr install IEEEtran tikzposter beamerposter}
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 9: ONDE ESCREVER?
+% -------------------------------------------------------------------------
+\begin{frame}{Onde escrever e compilar seu documento?}
+  \begin{columns}[t]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{1. Overleaf (Nuvem)}
+        \begin{itemize}
+          \item Zero instalação: roda direto no navegador.
+          \item Ideal para começar hoje ou em dupla.
+          \item Basta subir o \texttt{.zip} do modelo.
+          \item \textbf{Limitação:} lento em projetos grandes no plano gratuito.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{2. VS Code + MiKTeX}
+        \begin{itemize}
+          \item Compilação rápida e offline.
+          \item Extensão \textbf{LaTeX Workshop} com preview de PDF.
+          \item Integração nativa com \textbf{Git}.
+          \item Ideal para TCC de longo prazo.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{exampleblock}{3. ForjaTeX IDE}
+        \begin{itemize}
+          \item IDE dedicada para escrita em \LaTeX.
+          \item Fluxo prático e integrado para editar e compilar \texttt{.tex}.
+          \item Conta ainda com o \textbf{ForjaTikZ} para auxiliar na criação de figuras vetoriais!
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 6: GUIA DE INSTALAÇÃO LOCAL
+% -------------------------------------------------------------------------
+\begin{frame}{Guia Rápido: O que instalar e onde baixar}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Passo 1: Distribuição \LaTeX\ (o motor)}
+        \begin{itemize}
+          \item \textbf{Windows (MiKTeX):} baixe em \texttt{miktex.org/download}.
+            \begin{itemize}
+              \item Na instalação, marque \textbf{``Always install missing packages on-the-fly''}.
+              \item Após instalar, abra o \textit{MiKTeX Console} $\rightarrow$ \textit{Check for updates}.
+            \end{itemize}
+          \item \textbf{Linux / macOS / Completo (TeX Live):} baixe em \texttt{tug.org/texlive} (ou \texttt{tug.org/mactex} no Mac).
+            \begin{itemize}
+              \item No Ubuntu/Debian: \cmd{sudo apt install texlive-full}
+            \end{itemize}
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Passo 2: Editor de Texto / IDE}
+        \begin{itemize}
+          \item \textbf{ForjaTeX IDE:} pronto para editar e compilar \texttt{.tex} (e use o \textbf{ForjaTikZ} para figuras).
+          \item \textbf{VS Code:} baixe em \texttt{code.visualstudio.com} e instale a extensão \textbf{LaTeX Workshop}.
+          \item \textbf{Passo 3 (Teste):} abra \texttt{modelo-eletrica.tex} e compile para confirmar os pacotes!
+        \end{itemize}
+      \end{exampleblock}
+      \vspace{0.15cm}
+      \scriptsize\color{ifgCinza} \textit{Sem instalar nada? Use o \textbf{Overleaf} (\texttt{overleaf.com}) direto no navegador.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 7: ANATOMIA DE UM ARQUIVO .TEX
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Anatomia de um arquivo \texttt{.tex}}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+% Tudo apos "%" e um comentario (ignorado)
+
+% --- 1. PREAMBULO (Configuracoes) ---
+\documentclass[tcc]{formatacao/classe-ifg}
+\usepackage{booktabs}
+
+% --- 2. CORPO DO DOCUMENTO ---
+\begin{document}
+  \autor{Ana Clara Oliveira}
+  \titulo{Analise de Sistemas Eletricos}
+  \curso{Engenharia Eletrica}
+
+  \capa
+  \rosto
+  \tabelas[fig,tab,cod,sig]
+
+  \input{./tex/01-introducao}
+  \bibliografia
+\end{document}
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Regras de Ouro da Sintaxe}
+        \begin{itemize}
+          \item Comandos começam com barra invertida: \cmd{\textbackslash titulo\{...\}}
+          \item Chaves \cmd{\{ \}} delimitam argumentos obrigatórios.
+          \item Colchetes \cmd{[ ]} passam opções (ex: \cmd{[tcc]}).
+          \item Ambientes sempre abrem e fecham: \cmd{\textbackslash begin\{...\}} e \cmd{\textbackslash end\{...\}}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 6: ORGANIZAÇÃO MODULAR DO MODELO
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Organização Modular: \texttt{modelo-eletrica-ifg}}
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\scriptsize]
+modelo-eletrica-ifg/
+|-- modelo-eletrica.tex   <-- Arquivo mestre
+|-- formatacao/
+|   `-- classe-ifg.cls    <-- Motor ABNT/IFG
+|-- pre/                  <-- Resumo, Abstract, Banca
+|-- tex/                  <-- SEUS CAPITULOS
+|   |-- 01-introducao.tex
+|   |-- 02-equacoes-circuitos.tex
+|   |-- 03-codigos-algoritmos.tex
+|   `-- 04-conclusao.tex
+|-- fig/                  <-- Imagens e .tikz
+`-- bib/
+    `-- bibliografia.bib  <-- Base de referencias
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Por que dividir em pastas?}
+        \begin{itemize}
+          \item Você \textbf{nunca} precisa mexer em \texttt{classe-ifg.cls}.
+          \item Cada capítulo fica em um arquivo limpo dentro de \texttt{tex/}, conectado via \cmd{\textbackslash input\{./tex/...\}}.
+          \item Em relatórios em grupo, cada aluno edita um arquivo diferente sem conflitos!
+          \item Elementos pré-textuais (Resumo, Abstract, Epígrafe) ficam isolados em \texttt{pre/}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 7: UM MODELO PARA TUDO (TCC, IC, RELATÓRIO)
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Um único modelo para TCC, IC e Relatórios}
+  Basta alterar uma palavra entre colchetes na primeira linha de \texttt{modelo-eletrica.tex}:
+  \vspace{0.15cm}
+  \begin{columns}[t]
+    \begin{column}{0.52\textwidth}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{8}\selectfont]
+% Trabalho de Conclusao de Curso:
+\documentclass[tcc]{formatacao/classe-ifg}
+
+% Qualificacao de TCC:
+\documentclass[qualificacaot]{formatacao/classe-ifg}
+
+% Pre-projeto de TCC ou IC:
+\documentclass[preprojetot]{formatacao/classe-ifg}
+
+% Relatorio de disciplina / laboratorio:
+\documentclass[relatorio]{formatacao/classe-ifg}
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Metadados para Engenharia Elétrica}
+        \small
+        \begin{itemize}
+          \item \cmd{\textbackslash tipocurso\{Bacharelado\}}
+          \item \cmd{\textbackslash curso\{Engenharia Elétrica\}}
+          \item \cmd{\textbackslash campus\{Goiânia\}}
+          \item \texttt{\color{ifgVerdeEscuro}\textbackslash unidade\{Departamento IV - IFG / Câmpus Goiânia\}}
+          \item Em relatórios, ative \cmd{\textbackslash disciplina\{...\}} e \cmd{\textbackslash sautor\{...\}} para duplas/trios!
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 8: LISTAS E SIGLAS AUTOMÁTICAS
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Automação de Sumário, Listas e Siglas}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+\begin{lstlisting}
+% No arquivo mestre:
+\tabelas[fig,tab,cod,sig,sim]
+
+% No meio do texto (cap01.tex):
+Este trabalho foi desenvolvido no
+\sigla{IFG}{Instituto Federal de Goias}
+para a disciplina de
+\sigla{CA}{Corrente Alternada}.
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{O que o LaTeX gera sozinho?}
+        \begin{itemize}
+          \item Sumário com numeração exata das páginas.
+          \item Lista de Figuras (\texttt{fig}) e Tabelas (\texttt{tab}).
+          \item Lista de Códigos (\texttt{cod}) e Algoritmos (\texttt{alg}).
+          \item \textbf{Lista de Siglas (\texttt{sig}):} ao usar \cmd{\textbackslash sigla}, o termo entra no texto e na lista alfabética!
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 9: EQUAÇÕES NA ENGENHARIA ELÉTRICA
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Potencial na Engenharia Elétrica: Matemática}
+  \begin{columns}[c]
+    \begin{column}{0.49\textwidth}
+\begin{lstlisting}
+\begin{equation}
+  \mathbf{V} = \left( R + j\left(\omega L
+  - \frac{1}{\omega C}\right) \right) I \angle \theta_i
+\end{equation}
+
+\begin{align}
+  \nabla \cdot \mathbf{D} &= \rho_v \\
+  \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}
+\end{align}
+
+\begin{equation}
+  \begin{bmatrix} Y_{11} & -Y_{12} \\ -Y_{21} & Y_{22} \end{bmatrix}
+  \begin{bmatrix} V_1 \\ V_2 \end{bmatrix} =
+  \begin{bmatrix} I_1 \\ I_2 \end{bmatrix}
+\end{equation}
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Resultado Renderizado}
+        \begin{equation*}
+          \mathbf{V} = \left( R + j\left(\omega L - \frac{1}{\omega C}\right) \right) I \angle \theta_i
+        \end{equation*}
+        \vspace{-0.2cm}
+        \begin{align*}
+          \nabla \cdot \mathbf{D} &= \rho_v \\
+          \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}
+        \end{align*}
+        \vspace{-0.2cm}
+        \begin{equation*}
+          \begin{bmatrix} Y_{11} & -Y_{12} \\ -Y_{21} & Y_{22} \end{bmatrix}
+          \begin{bmatrix} V_1 \\ V_2 \end{bmatrix} =
+          \begin{bmatrix} I_1 \\ I_2 \end{bmatrix}
+        \end{equation*}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 10: CIRCUITOS VETORIAIS COM TIKZ
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Potencial na Engenharia Elétrica: Circuitos em TikZ}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+\begin{lstlisting}
+\begin{tikzpicture}[scale=0.85, thick]
+  \draw (0,0) node[left]{$v_{in}$} -- (1.2,0);
+  \draw (1.2,-0.25) rectangle (2.8,0.25)
+        node[pos=.5]{$R$};
+  \draw (2.8,0) -- (4.8,0)
+        node[right]{$v_{out}$};
+  \draw (4.0,0) -- (4.0,-0.8);
+  \draw (3.6,-0.8) -- (4.4,-0.8);
+  \draw (3.6,-1.0) -- (4.4,-1.0)
+        node[right=4pt]{$C$};
+  \draw (4.0,-1.0) -- (4.0,-1.8);
+  \draw (0,-1.8) -- (4.8,-1.8);
+\end{tikzpicture}
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Desenho Vetorial Nativo (Zoom Infinito)}
+        \centering
+        \vspace{0.3cm}
+        \begin{tikzpicture}[scale=0.82, thick]
+          \draw (0,0) node[left]{$v_{\text{in}}(t)$} -- (1.2,0);
+          \draw[fill=white] (0,0) circle (2pt);
+          \draw (1.2,-0.25) rectangle (2.8,0.25) node[pos=.5]{$R$};
+          \draw (2.8,0) -- (5.0,0) node[right]{$v_{\text{out}}(t)$};
+          \draw[fill=white] (5.0,0) circle (2pt);
+          \draw (4.0,0) -- (4.0,-0.8);
+          \draw (3.6,-0.8) -- (4.4,-0.8);
+          \draw (3.6,-1.0) -- (4.4,-1.0) node[right=4pt]{$C$};
+          \draw (4.0,-1.0) -- (4.0,-1.8);
+          \draw (0,-1.8) -- (5.0,-1.8);
+          \draw[fill=white] (0,-1.8) circle (2pt);
+          \draw[fill=white] (5.0,-1.8) circle (2pt);
+          \draw (2.5,-1.8) -- (2.5,-2.05);
+          \draw (2.15,-2.05) -- (2.85,-2.05);
+          \draw (2.3,-2.2) -- (2.7,-2.2);
+        \end{tikzpicture}
+        \vspace{0.3cm}
+        \par\footnotesize\color{ifgCinza} Nunca mais use print borrado de simulador!\\
+        \textbf{Dica:} use o \textbf{ForjaTikZ} para criar suas figuras TikZ.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 11: TABELAS CIENTÍFICAS E CÓDIGOS
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Tabelas Científicas e Códigos de Simulação}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \textbf{Tabelas profissionais com \texttt{booktabs}:}
+      \vspace{0.2cm}
+      \begin{table}
+        \centering
+        \footnotesize
+        \begin{tabular}{@{}ccc@{}}
+          \toprule
+          \textbf{Freq. (Hz)} & \textbf{$V_{\text{out}}$ (V)} & \textbf{Ganho (dB)} \\
+          \midrule
+          100   & 4,99 & $-0,02$ \\
+          1591  & 3,54 & $-3,00$ \\
+          10000 & 0,79 & $-16,03$ \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+      \vspace{0.1cm}
+      \scriptsize Use \cmd{\textbackslash fontetab\{...\}} na \textsf{classe-ifg} para a fonte ABNT.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Códigos Python / MATLAB / C:}
+{\scriptsize
+\begin{verbatim}
+\begin{codigo}[!ht]
+  \caption{Filtro RC em Python.}
+  \label{cod:bode_python}
+  \begin{lstlisting}[language=Python]
+fc = 1 / (2 * np.pi * R * C)
+H = 1 / np.sqrt(1 + (f/fc)**2)
+  \end{lstlisting}
+\end{codigo}
+\end{verbatim}
+}
+      \scriptsize Entra automaticamente na \textbf{Lista de Códigos}!
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 12: REFERÊNCIAS CRUZADAS E BIBTEX (ABNT)
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Referências Cruzadas e Bibliografia ABNT}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. Referências Cruzadas (\texttt{\textbackslash label} e \texttt{\textbackslash ref})}
+\begin{lstlisting}
+Conforme a Figura~\ref{fig:circuito_rc}
+e a Equacao~\eqref{eq:ohm_fasorial},
+o circuito atenua altas frequencias.
+\end{lstlisting}
+        \begin{itemize}
+          \item Se você inserir uma figura antes, toda a numeração se atualiza sozinha!
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{2. Citações Automáticas (\texttt{.bib})}
+\begin{lstlisting}
+Segundo \citeonline{sadiku2013fundamentos},
+a analise fasorial simplifica
+circuitos CA \cite{nilsson2016circuitos}.
+\end{lstlisting}
+        \begin{itemize}
+          \item \cmd{\textbackslash citeonline\{...\}} $\rightarrow$ Alexander e Sadiku (2013)
+          \item \cmd{\textbackslash cite\{...\}} $\rightarrow$ (NILSSON; RIEDEL, 2016)
+          \item Só entra nas referências o que você realmente citou!
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 13: LATEX + GIT
+% -------------------------------------------------------------------------
+\begin{frame}[fragile]{Fluxo Moderno: \LaTeX\ + Git}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Por que usar Git no seu TCC ou IC?}
+        \begin{itemize}
+          \item Fim dos arquivos \texttt{TCC\_final\_v3\_agora\_vai.docx}.
+          \item Histórico completo: compare o que mudou entre revisões com o orientador.
+          \item Backup automático no GitHub/GitLab.
+          \item \textbf{Regra de ouro:} ignore arquivos temporários (\texttt{*.aux}, \texttt{*.log}, \texttt{*.pdf} de build ou workspace local) no \texttt{.gitignore}!
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\scriptsize]
+# Exemplo de .gitignore
+*.aux
+*.log
+*.bbl
+*.blg
+*.toc
+*.out
+*.synctex.gz
+*.code-workspace
+\end{lstlisting}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 14: ARMADILHAS COMUNS
+% -------------------------------------------------------------------------
+\begin{frame}{Armadilhas Comuns e Dicas de Ouro}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Cuidado com:}
+        \begin{itemize}
+          \item \textbf{Caracteres reservados:} use \cmd{\textbackslash\%}, \cmd{\textbackslash\_}, \cmd{\textbackslash\&} e \cmd{\textbackslash\$} no texto normal.
+          \item \textbf{Nomes de arquivos:} nunca use acentos ou espaços em imagens (prefira \texttt{circuito\_rc.png}).
+          \item \textbf{Interrogações (\texttt{??}):} significam que falta rodar \texttt{BibTeX} ou compilar uma segunda vez.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Boas Práticas:}
+        \begin{itemize}
+          \item Use \textbf{Google Scholar / IEEE Xplore} para exportar citações direto no formato BibTeX.
+          \item Use \cmd{\textbackslash text\{...\}} dentro de equações para unidades ou subscritos de texto ($V_{\text{out}}$).
+          \item Deixe uma linha em branco para criar um novo parágrafo (nunca abuse de \cmd{\textbackslash\textbackslash}).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 16: ECOSSISTEMA (CTAN, TEMPLATES E TEX STACK EXCHANGE)
+% -------------------------------------------------------------------------
+\begin{frame}{Ecossistema: Pacotes, Exemplos e Comunidade}
+  \footnotesize
+  \begin{columns}[t]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{1. CTAN e Manuais}
+        \begin{itemize}
+          \item \textbf{ctan.org:} repositório oficial de pacotes (\texttt{circuitikz}, \texttt{siunitx}, \texttt{pgfplots}).
+          \item Todo pacote possui uma \textbf{documentação oficial em PDF} com exemplos de uso.
+          \item No computador, digite \cmd{texdoc pacote} no terminal para abrir o manual!
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{2. Sites com Exemplos}
+        \begin{itemize}
+          \item \textbf{LaTeX Templates:} catálogo gratuito com download em \texttt{.zip} (\url{latextemplates.com}).
+          \item \textbf{IEEE / GitHub:} \url{template-selector.ieee.org} e \url{github.com/topics/latex-template}.
+          \item \textbf{TeXample.net:} exemplos visuais de TikZ (\url{texample.net}).
+          \item \textbf{Overleaf:} \url{overleaf.com/latex/templates}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{exampleblock}{3. TeX Stack Exchange}
+        \begin{itemize}
+          \item \textbf{tex.stackexchange.com}
+          \item A maior comunidade de perguntas e respostas sobre \LaTeX\ do mundo.
+          \item Praticamente qualquer erro de compilação ou dúvida de layout já tem solução testada lá.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 17: MÃO NA MASSA
+% -------------------------------------------------------------------------
+\begin{frame}{Mão na Massa: Como começar hoje}
+  \begin{enumerate}
+    \item \textbf{Baixe ou clone} a pasta \texttt{modelo-eletrica-ifg} do repositório da turma.
+    \item \textbf{Escolha o modo} em \texttt{modelo-eletrica.tex}: \texttt{[relatorio]}, \texttt{[preprojetot]} (IC) ou \texttt{[tcc]}.
+    \item \textbf{Preencha seus dados} (nome, título, orientador, disciplina).
+    \item \textbf{Escreva seus capítulos} dentro de \texttt{tex/} e adicione suas fontes em \texttt{bib/bibliografia.bib}.
+    \item \textbf{Compile} (Overleaf ou \texttt{latexmk -pdf modelo-eletrica.tex}) e foque na Engenharia!
+  \end{enumerate}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 16: ENCERRAMENTO
+% -------------------------------------------------------------------------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[ifgVerdeEscuro] (current page.north west) rectangle ([xshift=0.55cm]current page.south west);
+    \fill[ifgVerde] ([xshift=0.55cm]current page.north west) rectangle ([xshift=0.72cm]current page.south west);
+  \end{tikzpicture}
+  \centering
+  \vspace{1.2cm}
+  {\Huge\color{ifgVerdeEscuro}\textbf{Obrigado!}}\\[0.4cm]
+  {\large\color{ifgCinza}Dúvidas? Vamos explorar o modelo juntos ao vivo.}\\[1.0cm]
+  \includegraphics[height=2.2cm]{fig/logo-ifg-vertical-goiania.png}\\[0.4cm]
+  {\small\color{ifgTexto}\textbf{Engenharia Elétrica -- IFG Câmpus Goiânia}}
+\end{frame}
+}
+
+\end{document}

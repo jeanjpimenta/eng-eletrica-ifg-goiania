@@ -1,0 +1,125 @@
+% =========================================================================
+% MODELO 1: CURRÍCULO PADRÃO INDÚSTRIA / ATS-FRIENDLY (ESTILO JAKE'S RESUME)
+% Ideal para: Estágio, Trainee e Vagas em Plataformas Online (Gupy, LinkedIn)
+% Compilador: pdflatex (funciona no MiKTeX, TeX Live, Overleaf e ForjaTeX IDE)
+% =========================================================================
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.1cm, bottom=1.1cm, left=1.3cm, right=1.3cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% Cor discreta para links/detalhes (preto/cinza escuro mantém 100% leitura em ATS)
+\definecolor{corTitulo}{HTML}{1A202C}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+
+% Formatação limpa dos títulos de seção com linha horizontal abaixo
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries\color{corTitulo}
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Comandos auxiliares para manter o código limpo e padronizado
+\newcommand{\cvItem}[1]{\item\small{#1 \vspace{-2pt}}}
+
+\newcommand{\cvSubtitulo}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.95\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\cvProjeto}[2]{
+  \item
+    \begin{tabular*}{0.95\textwidth}{l@{\extracolsep{\fill}}r}
+      \small #1 & \small #2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\cvListaInicio}{\begin{itemize}[leftmargin=0.4cm, label={}]}
+\newcommand{\cvListaFim}{\end{itemize}}
+\newcommand{\cvItensInicio}{\begin{itemize}[leftmargin=0.5cm]}
+\newcommand{\cvItensFim}{\end{itemize}\vspace{-4pt}}
+
+% =========================================================================
+\begin{document}
+
+% --- CABEÇALHO ---
+\begin{center}
+    {\Huge \textbf{\scshape Fulano de Tal Sobrenome}} \\[4pt]
+    \small
+    Goiânia, GO \textbar\ (62) 99999-0000 \textbar\
+    \href{mailto:fulano.sobrenome@academico.ifg.edu.br}{fulano.sobrenome@academico.ifg.edu.br} \textbar\
+    \href{https://linkedin.com/in/fulano}{linkedin.com/in/fulano} \textbar\
+    \href{https://github.com/fulano}{github.com/fulano}
+\end{center}
+
+% --- FORMAÇÃO ACADÊMICA ---
+\section{Formação Acadêmica}
+  \cvListaInicio
+    \cvSubtitulo
+      {Instituto Federal de Goiás (IFG) -- Câmpus Goiânia}{Goiânia, GO}
+      {Bacharelado em Engenharia Elétrica -- Previsão de conclusão: Dez/2027 (7º período)}{Mar/2023 -- Atual}
+    \cvSubtitulo
+      {Instituto Federal de Goiás (IFG) -- Câmpus Goiânia}{Goiânia, GO}
+      {Técnico em Eletrotécnica Integrado ao Ensino Médio}{Fev/2019 -- Dez/2022}
+  \cvListaFim
+
+% --- EXPERIÊNCIA E ATUAÇÃO ---
+\section{Experiência e Atuação}
+  \cvListaInicio
+    \cvSubtitulo
+      {Empresa Jr. / Laboratório de Sistemas de Potência (IFG)}{Goiânia, GO}
+      {Estagiário / Pesquisador de Iniciação Científica (PIBITI)}{Mar/2025 -- Atual}
+      \cvItensInicio
+        \cvItem{Modelagem e simulação de microrredes com geração fotovoltaica no MATLAB/Simulink, reduzindo perdas em regime permanente em 12\% nos cenários avaliados.}
+        \cvItem{Automação da coleta de dados de bancada utilizando Python (PySerial) e geração automática de relatórios técnicos em \LaTeX.}
+        \cvItem{Elaboração de diagramas unifilares e dimensionamento de condutores conforme NBR 5410 no AutoCAD Electrical.}
+      \cvItensFim
+
+    \cvSubtitulo
+      {Monitoria de Circuitos Elétricos I e II}{Goiânia, GO}
+      {Monitor Bolsista -- Departamento IV (IFG)}{Ago/2024 -- Dez/2024}
+      \cvItensInicio
+        \cvItem{Atendimento semanal a 35 estudantes para resolução de exercícios de análise nodal, malhas, teoremas de Thévenin/Norton e análise fasorial.}
+        \cvItem{Auxílio na montagem de práticas de laboratório com osciloscópio, gerador de funções e multímetros de bancada.}
+      \cvItensFim
+  \cvListaFim
+
+% --- PROJETOS TÉCNICOS ---
+\section{Projetos Técnicos Relevantes}
+  \cvListaInicio
+    \cvProjeto
+      {\textbf{Medidor Inteligente de Fator de Potência (ESP32 + PZEM-004T)} \textbar\ \emph{C/C++, MQTT, PCB}}{2025}
+      \cvItensInicio
+        \cvItem{Desenvolvimento de hardware e firmware para monitoramento em tempo real de tensão, corrente e fator de potência com envio via Wi-Fi para dashboard web.}
+        \cvItem{Projeto de placa de circuito impresso (PCI) em KiCad com isolamento galvânico e proteção contra surtos.}
+      \cvItensFim
+
+    \cvProjeto
+      {\textbf{Análise de Fluxo de Carga em Sistemas de Distribuição} \textbar\ \emph{Python, Pandapower}}{2024}
+      \cvItensInicio
+        \cvItem{Implementação de rotina em Python para cálculo de perfil de tensão em alimentador IEEE de 33 barras com inserção de geração distribuída.}
+      \cvItensFim
+  \cvListaFim
+
+% --- HABILIDADES TÉCNICAS ---
+\section{Habilidades Técnicas}
+ \begin{itemize}[leftmargin=0.4cm, label={}]
+    \small{\item{
+     \textbf{Simulação e Projeto Elétrico:} MATLAB/Simulink, AutoCAD Electrical, KiCad, Proteus, PSIM, Pandapower. \\
+     \textbf{Programação e Embarcados:} Python (NumPy, Pandas), C/C++ (ESP32, Arduino, STM32), CLP (Ladder), Git. \\
+     \textbf{Documentação e Idiomas:} \LaTeX\ (ABNT/IEEE), Pacote Office, Inglês (Intermediário B2 -- leitura técnica fluida).
+    }}
+ \end{itemize}
+
+\end{document}

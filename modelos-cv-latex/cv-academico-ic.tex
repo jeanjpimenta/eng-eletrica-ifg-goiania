@@ -1,0 +1,95 @@
+% =========================================================================
+% MODELO 3: CURRÍCULO ACADÊMICO (INICIAÇÃO CIENTÍFICA / MESTRADO / BOLSAS)
+% Ideal para: Editais PIBIC/PIBITI, Seleção de Mestrado e Intercâmbio
+% Compilador: pdflatex (funciona no MiKTeX, TeX Live, Overleaf e ForjaTeX IDE)
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.8cm, bottom=1.8cm, left=2.0cm, right=2.0cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{azulAcademico}{HTML}{1E3A5F}
+\definecolor{cinzaTexto}{HTML}{374151}
+
+\pagestyle{empty}
+\color{cinzaTexto}
+
+\titleformat{\section}
+  {\large\bfseries\color{azulAcademico}}
+  {}
+  {0em}
+  {}
+  [\vspace{2pt}\titlerule\vspace{4pt}]
+
+% =========================================================================
+\begin{document}
+
+% --- CABEÇALHO ACADÊMICO ---
+\begin{center}
+  {\LARGE\bfseries\color{azulAcademico} Fulano de Tal Sobrenome}\\[5pt]
+  \small
+  Departamento IV -- Engenharia Elétrica \textbar\ Instituto Federal de Goiás (IFG) -- Câmpus Goiânia\\
+  E-mail: \href{mailto:fulano.sobrenome@academico.ifg.edu.br}{fulano.sobrenome@academico.ifg.edu.br} \textbar\
+  Lattes: \href{http://lattes.cnpq.br/0000000000000000}{lattes.cnpq.br/0000000000000000} \textbar\
+  ORCID: \href{https://orcid.org/0000-0000-0000-0000}{0000-0000-0000-0000}
+\end{center}
+
+% --- ÁREAS DE INTERESSE ---
+\section{Áreas de Interesse em Pesquisa}
+Sistemas Elétricos de Potência; Geração Distribuída e Energias Renováveis; Eletrônica de Potência; Modelagem Matemática e Simulação Numérica.
+
+% --- FORMAÇÃO ACADÊMICA ---
+\section{Formação Acadêmica}
+\begin{itemize}[leftmargin=0.4cm, label={}]
+  \item \textbf{Bacharelado em Engenharia Elétrica} \hfill \textit{2023 -- Atual (7º período)}\\
+  Instituto Federal de Educação, Ciência e Tecnologia de Goiás (IFG), Câmpus Goiânia.\\
+  \textit{Índice de Rendimento Acadêmico (IRA):} 8,7 / 10,0.
+
+  \item \textbf{Ensino Médio Integrado ao Técnico em Eletrotécnica} \hfill \textit{2019 -- 2022}\\
+  Instituto Federal de Goiás (IFG), Câmpus Goiânia.
+\end{itemize}
+
+% --- INICIAÇÃO CIENTÍFICA E PESQUISA ---
+\section{Iniciação Científica e Projetos de Pesquisa}
+\begin{itemize}[leftmargin=0.4cm, label={}]
+  \item \textbf{Bolsista de Iniciação Tecnológica (PIBITI/CNPq -- IFG)} \hfill \textit{Mar/2025 -- Atual}\\
+  \textit{Título:} Análise de estabilidade de tensão em redes de distribuição com alta penetração fotovoltaica.\\
+  \textit{Orientador:} Prof. Dr. Nome do Orientador (Departamento IV -- IFG).
+  \begin{itemize}[leftmargin=0.5cm]
+    \item Simulação de fluxos de potência harmônicos em Python e MATLAB/Simulink.
+    \item Desenvolvimento de algoritmo de alocação ótima de bancos de capacitores.
+  \end{itemize}
+\end{itemize}
+
+% --- PRODUÇÃO BIBLIOGRÁFICA ---
+\section{Produção Bibliográfica e Apresentações em Eventos}
+\begin{enumerate}[leftmargin=0.6cm]
+  \item SOBRENOME, F. T.; ORIENTADOR, N. \textbf{Impacto da geração distribuída no perfil de tensão de alimentadores radiais}. In: Seminário de Iniciação Científica e Tecnológica do IFG (SICT-IFG), 2025, Goiânia. \textit{Anais...} Goiânia: IFG, 2025.
+  \item SOBRENOME, F. T. \textbf{Uso de ferramentas livres para simulação de circuitos elétricos}. Pôster apresentado na Semana de Engenharia Elétrica do IFG, Câmpus Goiânia, 2024.
+\end{enumerate}
+
+% --- MONITORIA E EXTENSÃO ---
+\section{Experiência Didática e Extensão}
+\begin{itemize}[leftmargin=0.4cm, label={}]
+  \item \textbf{Monitor Bolsista -- Circuitos Elétricos I e II (IFG Goiânia)} \hfill \textit{2024}\\
+  Atendimento semanal a discentes, elaboração de listas de revisão em \LaTeX\ e apoio em aulas práticas.
+
+  \item \textbf{Projeto de Extensão: Oficina de Eficiência Energética em Escolas Públicas} \hfill \textit{2024}\\
+  Ministração de palestras sobre consumo consciente de energia elétrica e leitura de faturas.
+\end{itemize}
+
+% --- COMPETÊNCIAS TÉCNICAS E IDIOMAS ---
+\section{Competências Computacionais e Idiomas}
+\begin{itemize}[leftmargin=0.4cm]
+  \item \textbf{Ferramentas Científicas:} \LaTeX\ (ABNT e IEEE), MATLAB/Simulink, Python (NumPy, SciPy, Matplotlib), Pandapower, KiCad, Git.
+  \item \textbf{Idiomas:} Português (nativo); Inglês (leitura e escrita técnica avançada, conversação intermediária).
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,84 @@
+% =========================================================================
+% DIAGRAMAS DE CONTROLE (MALHA FECHADA) E DIAGRAMAS FASORIAIS EM TIKZ
+% Engenharia Elétrica -- IFG Câmpus Goiânia
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, positioning}
+
+\title{\textbf{Diagramas de Controle e Fasores em \texttt{TikZ}}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+% -------------------------------------------------------------------------
+% 1. DIAGRAMA DE BLOCOS DE CONTROLE EM MALHA FECHADA
+% -------------------------------------------------------------------------
+\section*{1. Sistema de Controle em Malha Fechada (PID)}
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}[
+    auto, node distance=1.6cm, >=Latex, thick,
+    bloco/.style={draw, rectangle, minimum height=1.0cm, minimum width=1.8cm, fill=blue!6},
+    soma/.style={draw, circle, minimum size=0.6cm, fill=gray!10}
+  ]
+    \node (ref) {$R(s)$};
+    \node[soma, right=1.0cm of ref] (sum) {};
+    \node[bloco, right=1.2cm of sum] (ctrl) {$C(s)$ (PID)};
+    \node[bloco, right=1.2cm of ctrl] (planta) {$G(s)$ (Planta)};
+    \node[right=1.4cm of planta] (saida) {$Y(s)$};
+    \node[bloco, below=1.2cm of ctrl, xshift=1.5cm] (sensor) {$H(s)$ (Sensor)};
+
+    \draw[->] (ref) -- node[pos=0.85, above]{$+$} (sum);
+    \draw[->] (sum) -- node{$E(s)$} (ctrl);
+    \draw[->] (ctrl) -- node{$U(s)$} (planta);
+    \draw[->] (planta) -- coordinate (ybranch) (saida);
+    \draw[->] (ybranch) |- (sensor);
+    \draw[->] (sensor) -| node[pos=0.92, right]{$-$} (sum);
+  \end{tikzpicture}
+  \caption{Malha de controle realimentada clássica.}
+\end{figure}
+
+% -------------------------------------------------------------------------
+% 2. TRIÂNGULO DE POTÊNCIAS E DIAGRAMA FASORIAL
+% -------------------------------------------------------------------------
+\section*{2. Triângulo de Potências ($S, P, Q$) e Diagrama Fasorial}
+\begin{figure}[!ht]
+  \centering
+  \noindent\begin{minipage}{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex, thick, scale=0.82]
+      \draw[->, blue!80!black, very thick] (0,0) -- (3.4,0) node[midway, below]{$P = V I \cos\varphi$};
+      \draw[->, red!80!black, very thick] (3.4,0) -- (3.4,2.3) node[midway, right]{$Q$ (var)};
+      \draw[->, green!50!black, very thick] (0,0) -- (3.4,2.3) node[midway, above left]{$S$ (VA)};
+      \draw (1.0,0) arc (0:34:1.0) node[midway, right=2pt]{$\varphi$};
+    \end{tikzpicture}
+    \caption{Triângulo de potências CA.}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Latex, thick, scale=0.82]
+      % Eixos
+      \draw[gray!50, thin, ->] (-0.4,0) -- (3.6,0) node[right]{Re};
+      \draw[gray!50, thin, ->] (0,-0.4) -- (0,2.7) node[above]{Im};
+      % Fasores
+      \draw[->, blue!80!black, very thick] (0,0) -- (3.0,1.0) node[right]{$\dot{V}$};
+      \draw[->, red!80!black, very thick] (0,0) -- (1.8,2.2) node[above]{$\dot{I}$};
+      \draw[dashed, gray] (1.0,0.33) arc (18.4:50.7:1.05) node[midway, right]{$\varphi$};
+    \end{tikzpicture}
+    \caption{Diagrama fasorial tensão/corrente.}
+  \end{minipage}
+\end{figure}
+
+\end{document}

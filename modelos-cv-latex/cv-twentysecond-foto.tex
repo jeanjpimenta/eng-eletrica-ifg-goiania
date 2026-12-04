@@ -1,0 +1,157 @@
+% =========================================================================
+% MODELO 4: CURRÍCULO INFOGRÁFICO COM FOTO CIRCULAR (INSPIRADO NO TWENTYSECONDCV)
+% Ideal para: Contato direto com recrutadores, networking e envio por e-mail
+% Compilador: pdflatex (100% autocontido com TikZ, requer foto-perfil.png)
+% =========================================================================
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=0cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{cvPrincipal}{HTML}{0E7490}   % Azul-petróleo moderno
+\definecolor{cvEscuro}{HTML}{164E63}      % Azul escuro elegante
+\definecolor{cvSidebar}{HTML}{F1F5F9}     % Cinza-azulado suave
+\definecolor{cvTexto}{HTML}{1E293B}       % Cinza grafite
+\definecolor{cvSuave}{HTML}{64748B}       % Cinza secundário
+
+\pagestyle{empty}
+
+% Foto circular recortada nativamente em TikZ
+\newcommand{\fotoCircular}[2][1.75cm]{%
+  \begin{tikzpicture}
+    \clip (0,0) circle (#1);
+    \node at (0,0) {\includegraphics[width=3.8cm]{#2}};
+    \draw[cvPrincipal, line width=2.5pt] (0,0) circle (#1);
+  \end{tikzpicture}%
+}
+
+% Indicador de nível com 5 círculos (0 a 5)
+\newcommand{\nivelBolinhas}[2]{%
+  \noindent\textbf{\small #1} \hfill
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \foreach \i in {1,...,5} {
+      \ifnum\i>#2
+        \fill[gray!30] (\i*0.32, 0) circle (0.10cm);
+      \else
+        \fill[cvPrincipal] (\i*0.32, 0) circle (0.10cm);
+      \fi
+    }
+  \end{tikzpicture}\\[5pt]
+}
+
+\newcommand{\secSidebar}[1]{%
+  \vspace{0.35cm}
+  {\color{cvEscuro}\normalsize\textbf{\MakeUppercase{#1}}}\\[2pt]
+  {\color{cvPrincipal}\rule{\linewidth}{1.2pt}}\\[6pt]
+}
+
+\newcommand{\secMain}[1]{%
+  \vspace{0.35cm}
+  {\color{cvEscuro}\large\textbf{\MakeUppercase{#1}}}\\[2pt]
+  {\color{cvPrincipal}\rule{\linewidth}{1.2pt}}\\[6pt]
+}
+
+% =========================================================================
+\begin{document}
+\color{cvTexto}
+
+\noindent
+% --- BARRA LATERAL ESQUERDA ---
+\colorbox{cvSidebar}{%
+  \begin{minipage}[t][29.1cm][t]{6.8cm}
+    \vspace{0.6cm}
+    \begin{center}
+      \fotoCircular[1.75cm]{foto-perfil.jpg}\\[0.35cm]
+      {\Large\bfseries\color{cvEscuro} Fulano Sobrenome}\\[3pt]
+      {\small\color{cvPrincipal}\textbf{Engenharia Elétrica -- IFG}}
+    \end{center}
+
+    \hspace{0.55cm}\begin{minipage}{5.7cm}
+      \secSidebar{Sobre Mim}
+      \footnotesize
+      Estudante do 7º período de Engenharia Elétrica no IFG Goiânia, apaixonado por sistemas de energia, automação e eletrônica embarcada.
+
+      \secSidebar{Contato}
+      \footnotesize
+      \textbf{Local:} Goiânia -- GO\\[3pt]
+      \textbf{Tel:} (62) 99999-0000\\[3pt]
+      \textbf{E-mail:} \href{mailto:fulano@ifg.edu.br}{fulano@ifg.edu.br}\\[3pt]
+      \textbf{LinkedIn:} \href{https://linkedin.com/in/fulano}{/in/fulano}\\[3pt]
+      \textbf{GitHub:} \href{https://github.com/fulano}{/fulano}
+
+      \secSidebar{Habilidades}
+      \nivelBolinhas{MATLAB / Simulink}{5}
+      \nivelBolinhas{Python}{4}
+      \nivelBolinhas{AutoCAD Electrical}{4}
+      \nivelBolinhas{KiCad / PCB}{4}
+      \nivelBolinhas{C / ESP32}{4}
+      \nivelBolinhas{\LaTeX}{5}
+
+      \secSidebar{Idiomas}
+      \nivelBolinhas{Português}{5}
+      \nivelBolinhas{Inglês (B2)}{4}
+      \nivelBolinhas{Espanhol (A2)}{2}
+    \end{minipage}
+  \end{minipage}%
+}%
+\hspace{0.5cm}%
+% --- COLUNA PRINCIPAL DIREITA ---
+\begin{minipage}[t][29.1cm][t]{12.7cm}
+  \vspace{0.6cm}
+
+  \secMain{Formação Acadêmica}
+  \small
+  \textbf{Bacharelado em Engenharia Elétrica} \hfill \textcolor{cvPrincipal}{\textbf{2023 -- 2027}}\\
+  \textit{\color{cvSuave}Instituto Federal de Goiás (IFG) -- Câmpus Goiânia}\\
+  IRA: 8,7 / 10,0. Ênfase em Sistemas Elétricos de Potência e Automação.\\[8pt]
+
+  \textbf{Técnico em Eletrotécnica} \hfill \textcolor{cvPrincipal}{\textbf{2019 -- 2022}}\\
+  \textit{\color{cvSuave}Instituto Federal de Goiás (IFG) -- Câmpus Goiânia}
+
+  \secMain{Experiência e Pesquisa}
+  \small
+  \textbf{Iniciação Científica (PIBITI/CNPq)} \hfill \textcolor{cvPrincipal}{\textbf{2025 -- Atual}}\\
+  \textit{\color{cvSuave}Laboratório de Sistemas de Energia -- IFG Goiânia}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Modelagem de microrredes fotovoltaicas no MATLAB/Simulink com redução de 12\% nas perdas em regime permanente.
+    \item Automação de ensaios de bancada em Python e redação de artigos em \LaTeX\ (padrão IEEE).
+  \end{itemize}
+
+  \vspace{4pt}
+  \textbf{Monitor de Circuitos Elétricos I e II} \hfill \textcolor{cvPrincipal}{\textbf{2024}}\\
+  \textit{\color{cvSuave}Departamento IV -- IFG Goiânia}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Atendimento a 35 alunos por semana e suporte em práticas com osciloscópio e gerador de funções.
+  \end{itemize}
+
+  \secMain{Projetos de Engenharia}
+  \small
+  \textbf{Medidor Inteligente de Fator de Potência (ESP32)} \hfill \textcolor{cvPrincipal}{\textbf{2025}}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Desenvolvimento de PCI em KiCad e firmware em C/C++ com telemetria via MQTT.
+  \end{itemize}
+
+  \vspace{4pt}
+  \textbf{Projeto Elétrico Residencial Automatizado (NBR 5410)} \hfill \textcolor{cvPrincipal}{\textbf{2024}}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Dimensionamento completo de quadros, proteção DR/DPS e planta no AutoCAD.
+  \end{itemize}
+
+  \secMain{Certificações e Eventos}
+  \small
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item \textbf{NR-10} -- Segurança em Instalações e Serviços em Eletricidade (40h).
+    \item \textbf{SICT-IFG 2025:} Apresentação de trabalho sobre geração distribuída.
+    \item \textbf{Ramo Estudantil IEEE -- IFG:} Membro ativo desde 2024.
+  \end{itemize}
+
+\end{minipage}
+
+\end{document}

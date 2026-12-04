@@ -1,0 +1,124 @@
+% =========================================================================
+% MODELO DIDÁTICO DE DOCUMENTOS ACADÊMICOS - ENGENHARIA ELÉTRICA (IFG)
+% Baseado na classe oficial da comunidade: classe-ifg
+% Câmpus Goiânia - Departamento IV
+% =========================================================================
+% COMO ESTE ARQUIVO FUNCIONA?
+% 1. Tudo após o símbolo "%" na mesma linha é um COMENTÁRIO (ignorado pelo LaTeX).
+% 2. Antes de \begin{document}, fica o PREÂMBULO (escolha da classe e pacotes).
+% 3. Entre \begin{document} e \end{document}, fica o CORPO do documento.
+%
+% ONDE EDITAR ESTE PROJETO?
+% - Overleaf (online no navegador), VS Code + LaTeX Workshop + MiKTeX/TeX Live,
+%   ou usando o ForjaTeX IDE (IDE dedicada para edição de arquivos .tex).
+% - Dica de figuras: há também o ForjaTikZ para criar figuras vetoriais em TikZ!
+% =========================================================================
+
+\immediate\write18{makeindex -s nomencl.ist -o "\jobname.nls" "\jobname.nlo"}
+
+% -------------------------------------------------------------------------
+% 1. ESCOLHA DO TIPO DE DOCUMENTO (\documentclass)
+% Troque a opção entre colchetes [ ] conforme a sua necessidade:
+%   [tcc]           -> Trabalho de Conclusão de Curso (Graduação)
+%   [qualificacaot] -> Qualificação de TCC
+%   [preprojetot]   -> Pré-projeto de TCC ou Iniciação Científica (IC)
+%   [relatorio]     -> Relatório de disciplina / laboratório
+%   [dissertacao]   -> Dissertação de mestrado
+% -------------------------------------------------------------------------
+\documentclass[tcc]{formatacao/classe-ifg}
+
+% Pacote opcional útil para tabelas científicas mais elegantes (linhas limpas)
+\usepackage{booktabs}
+
+% Caso precise corrigir a separação silábica (hifenização) de alguma palavra:
+\hyphenation{en-ge-nha-ri-a e-lé-tri-ca im-pe-dân-ci-a}
+
+% =========================================================================
+% INÍCIO DO DOCUMENTO
+% =========================================================================
+\begin{document}
+
+% -------------------------------------------------------------------------
+% 2. METADADOS DO TRABALHO (Preencha com os seus dados)
+% -------------------------------------------------------------------------
+% Autor(es)
+\autor{Fulano de Tal Sobrenome}
+% Caso seja um relatório em grupo, descomente os autores adicionais:
+%\sautor{Ciclano da Silva Sauro}
+%\tautor{Richard Feynman}
+
+% Título e subtítulo (comente \subtitulo se não houver)
+\titulo{Análise de Sistemas Elétricos e Modelagem Matemática em \LaTeX}
+\subtitulo{Guia Prático para TCC, Iniciação Científica e Relatórios Técnicos}
+
+% Informações do Curso (IFG Câmpus Goiânia)
+\tipocurso{Bacharelado}
+\curso{Engenharia Elétrica}
+% O comando \disciplina só aparece quando a opção da classe for [relatorio]
+\disciplina{Laboratório de Circuitos Elétricos I}
+
+% Local e Data da apresentação/entrega
+\campus{Goiânia}
+\dia{04}
+\mes{12}
+\ano{2026}
+
+% Orientação (use \orientador ou \orientadora, mantendo o outro comentado)
+\orientador{Prof. Fábio Marques}
+\unidade{Departamento IV - IFG / Câmpus Goiânia}
+%\orientadora{Profa. Dra. Nome da Orientadora}
+
+% Coorientação (descomente se houver)
+%\pcoorientador{Prof. Me. Nome do Coorientador}
+%\unidadepco{Departamento IV - IFG / Câmpus Goiânia}
+
+% -------------------------------------------------------------------------
+% 3. ELEMENTOS PRÉ-TEXTUAIS (NÃO ALTERE A ORDEM; edite os arquivos em pre/)
+% -------------------------------------------------------------------------
+\capa
+\termo
+\rosto
+% Após defesa e correção, encaminhar da capa ao sumário para bib.goiania@ifg.edu.br
+% solicitando a ficha catalográfica oficial e substituir o arquivo "ficha.pdf"
+\ficha
+\aprovacao
+\cdedicatoria
+\cagradecimentos
+\cepigrafe
+\cresumo
+\cabstract
+
+% -------------------------------------------------------------------------
+% 4. SUMÁRIO E LISTAS AUTOMÁTICAS
+% Escolha quais listas devem ser geradas automaticamente entre colchetes:
+%   fig -> Lista de Figuras       | tab -> Lista de Tabelas
+%   qua -> Lista de Quadros       | alg -> Lista de Algoritmos
+%   cod -> Lista de Códigos       | sig -> Lista de Abreviaturas e Siglas
+%   sim -> Lista de Símbolos
+% Para gerar apenas o Sumário (ex.: relatório simples), use \tabelas[]
+% -------------------------------------------------------------------------
+\tabelas[fig,tab,cod,sig,sim]
+
+% -------------------------------------------------------------------------
+% 5. CORPO DO TEXTO (ORGANIZAÇÃO MODULAR POR CAPÍTULOS)
+% Cada capítulo fica em um arquivo separado na pasta "tex/".
+% Isso facilita a escrita, a revisão e o controle de versão com Git!
+% -------------------------------------------------------------------------
+\input{./tex/01-introducao}
+\input{./tex/02-equacoes-circuitos}
+\input{./tex/03-codigos-algoritmos}
+\input{./tex/04-conclusao}
+
+% -------------------------------------------------------------------------
+% 6. ELEMENTOS PÓS-TEXTUAIS (BIBLIOGRAFIA AUTOMÁTICA EM ABNT)
+% As referências citadas no texto são puxadas de "bib/bibliografia.bib".
+% -------------------------------------------------------------------------
+\bibliografia
+
+% Caso queira incluir Apêndices ou Anexos, descomente abaixo:
+%\apendices
+%\input{./apendices/apendI}
+%\anexos
+%\input{./anexos/anexoI}
+
+\end{document}

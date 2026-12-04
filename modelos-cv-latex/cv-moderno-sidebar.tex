@@ -1,0 +1,152 @@
+% =========================================================================
+% MODELO 2: CURRÍCULO MODERNO COM BARRA LATERAL (DUAS COLUNAS)
+% Ideal para: Feiras de Estágio, Envio por E-mail a Gestores e Portfólio
+% Compilador: pdflatex (100% autocontido, não exige pacotes externos extras)
+% =========================================================================
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=0cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Paleta inspirada no IFG (Verde Escuro + Verde Vibrante + Cinza Neutro)
+\definecolor{ifgEscuro}{HTML}{004D26}
+\definecolor{ifgVerde}{HTML}{2F9E41}
+\definecolor{fundoLateral}{HTML}{F1F5F2}
+\definecolor{textoPrincipal}{HTML}{1F2937}
+\definecolor{textoSuave}{HTML}{4B5563}
+
+\pagestyle{empty}
+
+% Comando para título na barra lateral
+\newcommand{\tituloLateral}[1]{%
+  \vspace{0.35cm}
+  {\color{ifgEscuro}\large\textbf{\MakeUppercase{#1}}}\\[2pt]
+  {\color{ifgVerde}\rule{\linewidth}{1.2pt}}\\[6pt]
+}
+
+% Comando para título na coluna principal
+\newcommand{\tituloPrincipal}[1]{%
+  \vspace{0.35cm}
+  {\color{ifgEscuro}\large\textbf{\MakeUppercase{#1}}}\\[2pt]
+  {\color{ifgEscuro}\rule{\linewidth}{1.2pt}}\\[6pt]
+}
+
+% Barra de proficiência visual em TikZ (nível de 0 a 5)
+\newcommand{\barraNivel}[2]{%
+  \noindent\textbf{\small #1}\\[2pt]
+  \begin{tikzpicture}
+    \fill[gray!25, rounded corners=2pt] (0,0) rectangle (4.8,0.16);
+    \fill[ifgVerde, rounded corners=2pt] (0,0) rectangle ({4.8 * #2 / 5},0.16);
+  \end{tikzpicture}\\[5pt]
+}
+
+% =========================================================================
+\begin{document}
+\color{textoPrincipal}
+
+% --- FAIXA DE CABEÇALHO SUPERIOR ---
+\noindent\begin{tikzpicture}
+  \fill[ifgEscuro] (0,0) rectangle (\paperwidth, 3.1cm);
+  \fill[ifgVerde] (0,0) rectangle (\paperwidth, 0.12cm);
+  \node[anchor=west, text=white] at (1.0cm, 1.85cm) {\Huge\textbf{FULANO DE TAL SOBRENOME}};
+  \node[anchor=west, text=white!85] at (1.05cm, 0.95cm) {\large Graduando em Engenharia Elétrica \textbar\ Sistemas de Energia e Automação};
+\end{tikzpicture}
+
+\vspace{-0.2cm}
+
+% --- CORPO EM DUAS COLUNAS ---
+\noindent
+% COLUNA ESQUERDA (BARRA LATERAL)
+\colorbox{fundoLateral}{%
+  \begin{minipage}[t][25.6cm][t]{6.5cm}
+    \vspace{0.3cm}
+    \hspace{0.5cm}\begin{minipage}{5.5cm}
+
+      \tituloLateral{Contato}
+      \small
+      \textbf{Cidade:} Goiânia -- GO\\[3pt]
+      \textbf{Telefone:} (62) 99999-0000\\[3pt]
+      \textbf{E-mail:} \href{mailto:fulano@ifg.edu.br}{fulano@ifg.edu.br}\\[3pt]
+      \textbf{LinkedIn:} \href{https://linkedin.com/in/fulano}{/in/fulano}\\[3pt]
+      \textbf{GitHub:} \href{https://github.com/fulano}{/fulano}
+
+      \tituloLateral{Competências}
+      \barraNivel{MATLAB / Simulink}{4.5}
+      \barraNivel{Python (Dados e Controle)}{4.0}
+      \barraNivel{AutoCAD Electrical / KiCad}{4.0}
+      \barraNivel{C / C++ (Microcontroladores)}{3.5}
+      \barraNivel{\LaTeX\ / Documentação Técnica}{5.0}
+
+      \tituloLateral{Idiomas}
+      \small
+      \textbf{Português:} Nativo\\[3pt]
+      \textbf{Inglês:} Intermediário (B2)\\[3pt]
+      \textbf{Espanhol:} Básico (A2)
+
+      \tituloLateral{Certificações}
+      \begin{itemize}[leftmargin=0.35cm, itemsep=3pt]
+        \item NR-10 (Segurança em Instalações Elétricas) -- 40h
+        \item Programação de CLPs e Redes Industriais -- IFG
+        \item Minicurso de \LaTeX\ para Engenharia -- IFG Goiânia
+      \end{itemize}
+
+    \end{minipage}
+  \end{minipage}%
+}%
+\hspace{0.4cm}%
+% COLUNA DIREITA (CONTEÚDO PRINCIPAL)
+\begin{minipage}[t][25.6cm][t]{13.1cm}
+  \vspace{0.3cm}
+
+  \tituloPrincipal{Objetivo Profissional}
+  \small
+  Estudante do 7º período de Engenharia Elétrica no IFG Câmpus Goiânia, com sólida base em análise de circuitos, sistemas de potência e programação científica. Busco oportunidade de estágio na área de projetos elétricos, automação industrial ou sistemas de energia renovável.
+
+  \tituloPrincipal{Formação Acadêmica}
+  \small
+  \textbf{Bacharelado em Engenharia Elétrica} \hfill \textit{\color{textoSuave}2023 -- 2027 (prev.)}\\
+  \textit{Instituto Federal de Goiás (IFG) -- Câmpus Goiânia}\\
+  Coeficiente de Rendimento: 8,7 / 10,0. Ênfase em Sistemas Elétricos de Potência e Eletrônica de Potência.\\[8pt]
+  \textbf{Técnico em Eletrotécnica} \hfill \textit{\color{textoSuave}2019 -- 2022}\\
+  \textit{Instituto Federal de Goiás (IFG) -- Câmpus Goiânia}
+
+  \tituloPrincipal{Experiência e Projetos}
+  \small
+  \textbf{Iniciação Científica (PIBITI/CNPq) -- IFG Goiânia} \hfill \textit{\color{textoSuave}2025 -- Atual}\\
+  \textit{Tema: Controle de Inversores Conectados à Rede com Geração Solar}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Simulação de malhas de controle (PLL e controle PI no referencial $dq$) em MATLAB/Simulink.
+    \item Redação de relatórios técnicos e artigo científico em \LaTeX\ (padrão IEEE).
+  \end{itemize}
+
+  \vspace{4pt}
+  \textbf{Projeto Integrador: Quadro de Automação Residencial} \hfill \textit{\color{textoSuave}2024}\\
+  \textit{Disciplina de Instalações Elétricas Prediais}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Dimensionamento de circuitos terminais, disjuntores, DR e DPS segundo a NBR 5410.
+    \item Desenho de planta baixa e diagrama unifilar completo no AutoCAD.
+  \end{itemize}
+
+  \vspace{4pt}
+  \textbf{Monitoria de Circuitos Elétricos I e II} \hfill \textit{\color{textoSuave}2024}\\
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Apoio a estudantes na resolução de listas e uso de equipamentos de bancada.
+  \end{itemize}
+
+  \tituloPrincipal{Atividades Complementares}
+  \small
+  \begin{itemize}[leftmargin=0.45cm, itemsep=3pt]
+    \item Membro da Equipe de Robótica / Ramo Estudantil IEEE do IFG Goiânia.
+    \item Participação na Semana de Engenharia Elétrica (SEE-IFG) com apresentação de pôster em \LaTeX.
+  \end{itemize}
+
+\end{minipage}
+
+\end{document}

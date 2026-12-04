@@ -1,0 +1,142 @@
+% =========================================================================
+% GUIA PRÁTICO: COMO ORGANIZAR UM TCC EM LATEX (IFG GOIÂNIA)
+% Engenharia Elétrica -- Departamento IV
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.0cm, right=2.0cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage[colorlinks=true, linkcolor=ifgVerdeEscuro, urlcolor=ifgVerdeEscuro]{hyperref}
+
+\definecolor{ifgVerdeEscuro}{HTML}{00592D}
+\definecolor{ifgVerde}{HTML}{2F9E41}
+\definecolor{ifgClaro}{HTML}{EBF7ED}
+\definecolor{ifgTexto}{HTML}{1F2937}
+\definecolor{ifgCinza}{HTML}{6B7280}
+\definecolor{codigoFundo}{HTML}{F8FAFC}
+\definecolor{codigoBorda}{HTML}{CBD5E1}
+
+\color{ifgTexto}
+\sloppy
+
+% Estilo das seções
+\titleformat{\section}
+  {\large\bfseries\color{ifgVerdeEscuro}}
+  {\thesection.}{0.5em}{}
+  [\vspace{2pt}{\color{ifgVerde}\titlerule}\vspace{4pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{ifgVerdeEscuro}}
+  {\thesubsection}{0.5em}{}
+
+% Estilo da árvore de diretórios
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codigoFundo},
+  frame=single,
+  rulecolor=\color{codigoBorda},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  framexleftmargin=6pt,
+  framexrightmargin=6pt,
+  breaklines=true
+}
+
+\begin{document}
+
+% --- CABEÇALHO ---
+\noindent
+\begin{tikzpicture}
+  \fill[ifgVerdeEscuro] (0,0) rectangle (\textwidth, 2.2cm);
+  \fill[ifgVerde] (0,0) rectangle (\textwidth, 0.12cm);
+  \node[anchor=west, text=white] at (0.5cm, 1.45cm) {\Large\textbf{Guia Prático: Como Organizar um TCC em \LaTeX}};
+  \node[anchor=west, text=white!85] at (0.5cm, 0.75cm) {\small Engenharia Elétrica -- IFG Câmpus Goiânia \textbar\ Baseado na \textsf{classe-ifg}};
+\end{tikzpicture}
+
+\vspace{0.35cm}
+
+Este guia explica como estruturar um Trabalho de Conclusão de Curso (TCC), Pré-Projeto de Iniciação Científica (IC) ou Relatório utilizando o modelo \texttt{modelo-eletrica-ifg}.
+
+% -------------------------------------------------------------------------
+\section{Estrutura Recomendada de Pastas}
+% -------------------------------------------------------------------------
+Manter o projeto dividido em pastas evita um arquivo único gigante com milhares de linhas, facilita a revisão com o(a) orientador(a) e permite usar controle de versão (Git) sem conflitos.
+
+\begin{lstlisting}[language={}]
+meu-tcc-eletrica/
+|-- meu-tcc.tex          # Arquivo mestre (dados e ordem dos capitulos)
+|-- ficha.pdf            # Ficha catalografica oficial (versao final)
+|-- termo.pdf            # Termo de autorizacao ReDi-IFG (versao final)
+|-- aprovacao.pdf        # Folha de aprovacao assinada (pos-defesa)
+|-- .gitignore           # Ignora arquivos temporarios de compilacao
+|
+|-- formatacao/          # Motor da classe-ifg e estilos ABNT (NAO EDITAR)
+|-- pre/                 # Resumo, Abstract, Dedicatoria, Banca, Simbolos
+|-- tex/                 # Capitulos do corpo do trabalho (01-, 02-, ...)
+|-- fig/                 # Imagens (.png, .jpg, .pdf) e desenhos (.tikz)
+|-- prog/                # Codigos-fonte externos (Python, MATLAB, C)
+|-- bib/                 # Base de referencias (bibliografia.bib)
+|-- apendices/           # Materiais produzidos POR VOCE
+`-- anexos/              # Materiais produzidos POR TERCEIROS (datasheets)
+\end{lstlisting}
+
+% -------------------------------------------------------------------------
+\section{O que Colocar em Cada Pasta e Arquivo}
+% -------------------------------------------------------------------------
+\begin{itemize}[leftmargin=0.5cm, itemsep=4pt]
+  \item \textbf{Arquivo mestre (\texttt{meu-tcc.tex}):} define o tipo de documento (\texttt{[preprojetot]}, \texttt{[qualificacaot]}, \texttt{[tcc]} ou \texttt{[relatorio]}), seus metadados, listas automáticas em \texttt{\textbackslash tabelas[...]} e a ordem dos capítulos via \texttt{\textbackslash input\{./tex/...\}}.
+  \item \textbf{\texttt{formatacao/}:} contém a classe \texttt{classe-ifg.cls} e os estilos ABNT. \textbf{Não edite.}
+  \item \textbf{\texttt{pre/}:} elementos pré-textuais editáveis (\texttt{preResumo.tex}, \texttt{preAbstract.tex}, \texttt{preBanca.tex}, \texttt{preDedicatoria.tex}, \texttt{preAgradecimentos.tex} e \texttt{preEpigrafe.tex}). \textit{Atenção:} não deixe linha em branco logo após \texttt{\textbackslash begin\{resumo\}} ou \texttt{\textbackslash begin\{abstract\}}.
+  \item \textbf{\texttt{tex/}:} um arquivo por capítulo (\texttt{01-introducao.tex}, \texttt{02-fundamentacao.tex}, etc.), sem acentos ou espaços no nome.
+  \item \textbf{\texttt{fig/}:} gráficos e circuitos exportados em \texttt{.pdf} vetorial ou \texttt{.tikz} (evite prints borrados). Para fotos, use \texttt{.jpg} ou \texttt{.png} com nomes simples (ex.: \texttt{ensaio\_motor.png}).
+  \item \textbf{\texttt{bib/}:} centralize tudo em \texttt{bibliografia.bib} (exportando entradas BibTeX diretamente do Google Scholar ou IEEE Xplore). Só entram nas Referências os itens citados no texto.
+  \item \textbf{\texttt{apendices/} vs. \texttt{anexos/} (regra ABNT):}
+    \begin{itemize}[leftmargin=0.5cm]
+      \item \textbf{Apêndices:} materiais elaborados \textbf{pelo autor} (códigos longos, memoriais de cálculo, plantas).
+      \item \textbf{Anexos:} materiais elaborados \textbf{por terceiros} (\textit{datasheets}, normas, manuais).
+    \end{itemize}
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\section{Convenção de Rótulos (\texttt{\textbackslash label} e \texttt{\textbackslash ref})}
+% -------------------------------------------------------------------------
+\begin{table}[!ht]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Elemento} & \textbf{Prefixo} & \textbf{Exemplo de \texttt{\textbackslash label}} & \textbf{Como citar no texto} \\
+    \midrule
+    Capítulo & \texttt{cap:} & \texttt{\textbackslash label\{cap:metodologia\}} & \texttt{Capítulo\textasciitilde\textbackslash ref\{cap:metodologia\}} \\
+    Seção    & \texttt{sec:} & \texttt{\textbackslash label\{sec:dimensionamento\}} & \texttt{Seção\textasciitilde\textbackslash ref\{sec:dimensionamento\}} \\
+    Figura   & \texttt{fig:} & \texttt{\textbackslash label\{fig:circuito\_buck\}} & \texttt{Figura\textasciitilde\textbackslash ref\{fig:circuito\_buck\}} \\
+    Tabela   & \texttt{tab:} & \texttt{\textbackslash label\{tab:resultados\}} & \texttt{Tabela\textasciitilde\textbackslash ref\{tab:resultados\}} \\
+    Equação  & \texttt{eq:}  & \texttt{\textbackslash label\{eq:potencia\}} & \texttt{Equação\textasciitilde\textbackslash eqref\{eq:potencia\}} \\
+    Código   & \texttt{cod:} & \texttt{\textbackslash label\{cod:controle\_pid\}} & \texttt{Código\textasciitilde\textbackslash ref\{cod:controle\_pid\}} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% -------------------------------------------------------------------------
+\section{Ciclo de Vida do TCC e Versionamento com Git}
+% -------------------------------------------------------------------------
+\begin{enumerate}[leftmargin=0.5cm, itemsep=3pt]
+  \item \textbf{Pré-Projeto / IC:} use \texttt{\textbackslash documentclass[preprojetot]\{formatacao/classe-ifg\}}.
+  \item \textbf{Qualificação:} mude para \texttt{[qualificacaot]} e preencha \texttt{pre/preBanca.tex}.
+  \item \textbf{Defesa Final:} mude para \texttt{[tcc]}.
+  \item \textbf{Pós-Defesa (ReDi-IFG):} após as correções, envie da capa ao sumário para \href{mailto:bib.goiania@ifg.edu.br}{\texttt{bib.goiania@ifg.edu.br}} (ou solicite via SUAP $\rightarrow$ Ensino $\rightarrow$ Biblioteca $\rightarrow$ Ficha Catalográfica) para substituir \texttt{ficha.pdf}, assine \texttt{termo.pdf} e inclua \texttt{aprovacao.pdf} assinada.
+\end{enumerate}
+
+\vspace{0.2cm}
+\noindent\textbf{Controle de versão com Git:} versione os arquivos \texttt{.tex}, \texttt{.bib}, \texttt{.cls}, imagens em \texttt{fig/} e scripts em \texttt{prog/}. Deixe no \texttt{.gitignore} todos os arquivos temporários de compilação (\texttt{*.aux}, \texttt{*.log}, \texttt{*.toc}, \texttt{*.out}, \texttt{*.bbl}, \texttt{*.blg}, \texttt{*.synctex.gz}) e arquivos de workspace (\texttt{*.code-workspace}).
+
+\end{document}

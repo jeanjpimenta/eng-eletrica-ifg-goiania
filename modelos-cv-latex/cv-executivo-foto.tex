@@ -1,0 +1,138 @@
+% =========================================================================
+% MODELO 5: CURRÍCULO EXECUTIVO COM FOTO E TAGS (INSPIRADO NO ALTACV)
+% Ideal para: Vagas de engenharia, consultoria e apresentações profissionais
+% Compilador: pdflatex (100% autocontido com TikZ, requer foto-perfil.png)
+% =========================================================================
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.2cm, bottom=1.2cm, left=1.4cm, right=1.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{altaEscuro}{HTML}{1E293B}    % Azul marinho grafite
+\definecolor{altaDestaque}{HTML}{2F9E41}  % Verde IFG vibrante
+\definecolor{altaTag}{HTML}{E2E8F0}       % Fundo suave para tags
+\definecolor{altaTexto}{HTML}{334155}
+\definecolor{altaSuave}{HTML}{64748B}
+
+\pagestyle{empty}
+\color{altaTexto}
+
+% Foto com cantos arredondados em TikZ
+\newcommand{\fotoArredondada}[2][2.5cm]{%
+  \begin{tikzpicture}
+    \clip[rounded corners=8pt] (-#1/2,-#1/2) rectangle (#1/2,#1/2);
+    \node at (0,0) {\includegraphics[width=2.8cm]{#2}};
+    \draw[altaDestaque, line width=1.6pt, rounded corners=8pt] (-#1/2,-#1/2) rectangle (#1/2,#1/2);
+  \end{tikzpicture}%
+}
+
+% Tag/pílula de habilidade
+\newcommand{\cvTag}[1]{%
+  \tikz[baseline=(char.base)]{%
+    \node[fill=altaTag, text=altaEscuro, rounded corners=3pt, inner xsep=6pt, inner ysep=3pt, font=\footnotesize\bfseries] (char) {#1};
+  }\hspace{2pt}\vspace{3pt}%
+}
+
+\newcommand{\secAlta}[1]{%
+  \vspace{0.3cm}
+  {\color{altaEscuro}\large\textbf{\MakeUppercase{#1}}}\\[2pt]
+  {\color{altaDestaque}\rule{\linewidth}{1.3pt}}\\[6pt]
+}
+
+% =========================================================================
+\begin{document}
+
+% --- CABEÇALHO SUPERIOR COM FOTO À DIREITA ---
+\noindent
+\begin{minipage}[c]{0.78\textwidth}
+  {\Huge\bfseries\color{altaEscuro} FULANO DE TAL SOBRENOME}\\[4pt]
+  {\large\color{altaDestaque}\textbf{Graduando em Engenharia Elétrica -- IFG Câmpus Goiânia}}\\[8pt]
+  \small
+  Goiânia, GO \textbar\ (62) 99999-0000 \textbar\
+  \href{mailto:fulano@ifg.edu.br}{fulano@ifg.edu.br}\\
+  LinkedIn: \href{https://linkedin.com/in/fulano}{linkedin.com/in/fulano} \textbar\
+  GitHub: \href{https://github.com/fulano}{github.com/fulano}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.19\textwidth}
+  \raggedleft
+  \fotoArredondada[2.6cm]{foto-perfil.jpg}
+\end{minipage}
+
+\vspace{0.25cm}
+
+% --- CORPO EM DUAS COLUNAS (62% PRINCIPAL | 34% LATERAL) ---
+\noindent
+\begin{minipage}[t]{0.62\textwidth}
+  \secAlta{Experiência e Pesquisa}
+  \small
+  \textbf{Pesquisador de Iniciação Científica (PIBITI)} \hfill \textcolor{altaDestaque}{\textbf{2025 -- Atual}}\\
+  \textit{\color{altaSuave}Instituto Federal de Goiás (IFG) -- Câmpus Goiânia}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Simulação de inversores fotovoltaicos e microrredes em MATLAB/Simulink.
+    \item Desenvolvimento de rotinas em Python para análise de qualidade de energia e geração de relatórios em \LaTeX.
+  \end{itemize}
+
+  \vspace{6pt}
+  \textbf{Monitor de Circuitos Elétricos I e II} \hfill \textcolor{altaDestaque}{\textbf{2024}}\\
+  \textit{\color{altaSuave}Departamento IV -- Engenharia Elétrica (IFG)}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Orientação semanal a 35 estudantes e apoio em bancadas experimentais.
+  \end{itemize}
+
+  \secAlta{Projetos Técnicos}
+  \small
+  \textbf{Medidor IoT de Fator de Potência (ESP32)} \hfill \textcolor{altaDestaque}{\textbf{2025}}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Projeto de PCI em KiCad e firmware C++ com envio via MQTT.
+  \end{itemize}
+
+  \vspace{6pt}
+  \textbf{Análise de Fluxo de Carga em 33 Barras} \hfill \textcolor{altaDestaque}{\textbf{2024}}
+  \begin{itemize}[leftmargin=0.45cm, itemsep=2pt]
+    \item Avaliação de perfil de tensão com geração distribuída usando Python e Pandapower.
+  \end{itemize}
+
+  \secAlta{Formação Acadêmica}
+  \small
+  \textbf{Bacharelado em Engenharia Elétrica} \hfill \textcolor{altaDestaque}{\textbf{2023 -- 2027}}\\
+  \textit{\color{altaSuave}IFG -- Câmpus Goiânia \textbar\ IRA: 8,7 / 10,0}\\[6pt]
+  \textbf{Técnico em Eletrotécnica} \hfill \textcolor{altaDestaque}{\textbf{2019 -- 2022}}\\
+  \textit{\color{altaSuave}IFG -- Câmpus Goiânia}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+  \secAlta{Resumo}
+  \footnotesize
+  Estudante de Engenharia Elétrica com foco em sistemas de potência, projetos elétricos (NBR 5410) e automação. Busco estágio para aplicar modelagem, programação e documentação técnica.
+
+  \secAlta{Competências}
+  \noindent
+  \cvTag{MATLAB} \cvTag{Simulink} \cvTag{Python}
+  \cvTag{AutoCAD} \cvTag{KiCad} \cvTag{Proteus}
+  \cvTag{C / C++} \cvTag{ESP32} \cvTag{CLP Ladder}
+  \cvTag{\LaTeX} \cvTag{Git} \cvTag{Pandapower}
+
+  \secAlta{Idiomas}
+  \footnotesize
+  \textbf{Português:} Nativo\\[3pt]
+  \textbf{Inglês:} Intermediário (B2) -- leitura técnica fluida\\[3pt]
+  \textbf{Espanhol:} Básico (A2)
+
+  \secAlta{Certificações}
+  \footnotesize
+  \begin{itemize}[leftmargin=0.35cm, itemsep=3pt]
+    \item \textbf{NR-10} -- Segurança em Eletricidade (40h)
+    \item \textbf{CLPs e Redes Industriais} -- IFG
+    \item \textbf{IEEE Student Member} -- Ramo IFG Goiânia
+  \end{itemize}
+\end{minipage}
+
+\end{document}

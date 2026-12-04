@@ -1,0 +1,88 @@
+% =========================================================================
+% GRÁFICOS CIENTÍFICOS EM LATEX COM PGFPLOTS (BODE E ONDAS TRIFÁSICAS)
+% Engenharia Elétrica -- IFG Câmpus Goiânia
+% Dica: nunca mais use print borrado de MATLAB/Excel — plote em vetor!
+% =========================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{\textbf{Gráficos Científicos com \texttt{pgfplots}: Bode e Sistema Trifásico}}
+\author{Engenharia Elétrica -- IFG Câmpus Goiânia}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+% -------------------------------------------------------------------------
+% 1. DIAGRAMA DE BODE (FILTRO PASSA-BAIXAS RC, fc = 1591.5 Hz)
+% -------------------------------------------------------------------------
+\section*{1. Diagrama de Bode (Magnitude) --- Filtro Passa-Baixas RC}
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{semilogxaxis}[
+      width=0.92\textwidth,
+      height=6.2cm,
+      xlabel={Frequência $f$ (Hz)},
+      ylabel={Ganho $|H(j\omega)|_{\text{dB}}$ (dB)},
+      xmin=10, xmax=100000,
+      ymin=-40, ymax=5,
+      grid=both,
+      major grid style={gray!45},
+      minor grid style={gray!15},
+      legend pos=south west
+    ]
+      % fc = 1591.5 Hz (R = 1 kOhm, C = 100 nF)
+      \addplot[blue!80!black, very thick, domain=10:100000, samples=120]
+        {-10*log10(1 + (x/1591.5)^2)};
+      \addlegendentry{Resposta Exata ($f_c = 1{,}59\text{ kHz}$)}
+
+      % Linha de -3 dB na frequência de corte
+      \addplot[red, dashed, thick] coordinates {(10,-3) (1591.5,-3) (1591.5,-40)};
+      \addlegendentry{Corte em $-3\text{ dB}$}
+    \end{semilogxaxis}
+  \end{tikzpicture}
+  \caption{Diagrama de Bode de magnitude gerado matematicamente em \LaTeX.}
+\end{figure}
+
+% -------------------------------------------------------------------------
+% 2. TENSÕES SENOIDAIS TRIFÁSICAS EQUILIBRADAS (127 Vrms / 180 Vpico)
+% -------------------------------------------------------------------------
+\section*{2. Sistema Trifásico Equilibrado ($V_a, V_b, V_c$)}
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.92\textwidth,
+      height=6.2cm,
+      xlabel={Ângulo $\omega t$ (graus)},
+      ylabel={Tensão Instantânea (V)},
+      xmin=0, xmax=360,
+      xtick={0,60,120,180,240,300,360},
+      ymin=-210, ymax=210,
+      grid=major,
+      legend pos=north east
+    ]
+      \addplot[red!80!black, very thick, domain=0:360, samples=100] {180*sin(x)};
+      \addlegendentry{$v_a(t)$ ($0^\circ$)}
+
+      \addplot[green!60!black, very thick, domain=0:360, samples=100] {180*sin(x - 120)};
+      \addlegendentry{$v_b(t)$ ($-120^\circ$)}
+
+      \addplot[blue!80!black, very thick, domain=0:360, samples=100] {180*sin(x + 120)};
+      \addlegendentry{$v_c(t)$ ($+120^\circ$)}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Formas de onda de um sistema trifásico equilibrado ($127\text{ V}_{\text{rms}}$ de fase).}
+\end{figure}
+
+\end{document}

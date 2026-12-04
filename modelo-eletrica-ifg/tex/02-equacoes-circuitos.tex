@@ -1,0 +1,104 @@
+\chapter{Equações, Circuitos e Tabelas na Engenharia Elétrica}
+\label{cap:equacoes}
+
+A tipografia matemática é um dos pontos mais fortes do \LaTeX\ \cite{mittelbach2004latex}. Nesta seção, apresentamos exemplos práticos usados diariamente em disciplinas e pesquisas de Engenharia Elétrica.
+
+\section{Análise Fasorial e Equações de Maxwell}
+\label{sec:matematica}
+
+Para equações no meio da linha de texto, utilizamos o delimitador \verb|$...$|. Por exemplo, a impedância equivalente de um ramo $RL$ série em regime permanente senoidal é dada por $Z = R + j\omega L$, onde $\omega = 2\pi f$ \cite{nilsson2016circuitos}.
+
+Para equações destacadas e numeradas automaticamente, utilizamos o ambiente \texttt{equation}. A relação entre tensão e corrente no domínio fasorial é expressa pela Equação~\eqref{eq:ohm_fasorial}:
+
+\begin{equation}
+    \mathbf{V} = \mathbf{Z} \cdot \mathbf{I} = \left( R + j\left(\omega L - \frac{1}{\omega C}\right) \right) I \angle \theta_i
+    \label{eq:ohm_fasorial}
+\end{equation}
+
+Quando precisamos alinhar várias equações pelo sinal de igualdade (como nas equações de Maxwell na forma diferencial \cite{sadiku2012eletromagnetismo}), usamos o ambiente \texttt{align}:
+
+\begin{align}
+    \nabla \cdot \mathbf{D} &= \rho_v \label{eq:gauss_eletrica} \\
+    \nabla \cdot \mathbf{B} &= 0 \label{eq:gauss_magnetica} \\
+    \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \label{eq:faraday} \\
+    \nabla \times \mathbf{H} &= \mathbf{J} + \frac{\partial \mathbf{D}}{\partial t} \label{eq:ampere}
+\end{align}
+
+Também é simples representar sistemas lineares na forma matricial, como na análise nodal de um circuito de duas barras:
+
+\begin{equation}
+    \begin{bmatrix}
+        Y_{11} & -Y_{12} \\
+        -Y_{21} & Y_{22}
+    \end{bmatrix}
+    \begin{bmatrix}
+        V_1 \\
+        V_2
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        I_1 \\
+        I_2
+    \end{bmatrix}
+    \label{eq:matriz_nodal}
+\end{equation}
+
+\section{Figuras Vetoriais com TikZ}
+\label{sec:figuras}
+% Dica: além de escrever código TikZ manualmente, há o ForjaTikZ para fazer as figuras!
+
+Além de importar imagens externas (\texttt{.png}, \texttt{.jpg} ou \texttt{.pdf}) com \verb|\includegraphics|, o \LaTeX\ permite desenhar diagramas e circuitos diretamente em código vetorial usando o pacote \texttt{tikz}, garantindo nitidez infinita em qualquer nível de zoom. A Figura~\ref{fig:circuito_rc} ilustra um filtro passa-baixas RC desenhado nativamente.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{tikzpicture}[scale=1.0, thick]
+        % Fios principais
+        \draw (0,0) node[left]{$v_{\text{in}}(t)$} to (1.5,0);
+        \draw[fill=white] (0,0) circle (2pt);
+        % Resistor desenhado em vetor
+        \draw (1.5,0) rectangle (3.3,0.5) node[pos=.5]{$R$};
+        \draw (3.3,0.25) -- (5.0,0.25) -- (6.2,0.25) node[right]{$v_{\text{out}}(t)$};
+        \draw[fill=white] (6.2,0.25) circle (2pt);
+        \draw (0,0) -- (1.5,0) -- (1.5,0.25);
+        % Capacitor
+        \draw (5.0,0.25) -- (5.0,-0.8);
+        \draw (4.5,-0.8) -- (5.5,-0.8);
+        \draw (4.5,-1.05) -- (5.5,-1.05) node[right=6pt]{$C$};
+        \draw (5.0,-1.05) -- (5.0,-2.0);
+        % Barra de referência (Terra)
+        \draw (0,-2.0) -- (6.2,-2.0);
+        \draw[fill=white] (0,-2.0) circle (2pt);
+        \draw[fill=white] (6.2,-2.0) circle (2pt);
+        % Símbolo de GND
+        \draw (2.8,-2.0) -- (2.8,-2.3);
+        \draw (2.4,-2.3) -- (3.2,-2.3);
+        \draw (2.55,-2.45) -- (3.05,-2.45);
+        \draw (2.7,-2.6) -- (2.9,-2.6);
+    \end{tikzpicture}
+    \caption{Diagrama esquemático de um filtro passa-baixas RC vetorial.}
+    \label{fig:circuito_rc}
+    \fontefig{Elaborada pelo autor via TikZ}
+\end{figure}
+
+\section{Tabelas Científicas}
+\label{sec:tabelas}
+
+Os resultados experimentais de bancada podem ser organizados em tabelas limpas e padronizadas. A Tabela~\ref{tab:ensaio_rc} mostra um exemplo de levantamento da resposta em frequência do filtro da Figura~\ref{fig:circuito_rc}.
+
+\begin{table}[!ht]
+    \centering
+    \caption{Resultados experimentais de ganho em frequência para filtro RC ($R = 1\text{ k}\Omega$, $C = 100\text{ nF}$).}
+    \label{tab:ensaio_rc}
+    \begin{tabular}{@{}cccc@{}}
+        \toprule
+        \textbf{Frequência (Hz)} & \textbf{Tensão $V_{\text{in}}$ (V)} & \textbf{Tensão $V_{\text{out}}$ (V)} & \textbf{Ganho (dB)} \\
+        \midrule
+        100   & 5,00 & 4,99 & $-0,02$ \\
+        500   & 5,00 & 4,76 & $-0,43$ \\
+        1591  & 5,00 & 3,54 & $-3,00$ \\
+        5000  & 5,00 & 1,52 & $-10,34$ \\
+        10000 & 5,00 & 0,79 & $-16,03$ \\
+        \bottomrule
+    \end{tabular}
+    \fontetab{Dados simulados para fins didáticos}
+\end{table}
