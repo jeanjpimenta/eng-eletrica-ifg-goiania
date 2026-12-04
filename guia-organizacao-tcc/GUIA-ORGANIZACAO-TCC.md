@@ -131,4 +131,4 @@ Para nunca se perder nas referências cruzadas em documentos grandes, adote pref
 
 Se usar Git/GitHub (recomendado!):
 - **Versione (envie ao Git):** arquivos `.tex`, `.bib`, `.cls`, `.bst`, imagens da pasta `fig/`, scripts de `prog/` e o `.gitignore`.
-- **Ignore (coloque no `.gitignore`):** arquivos temporários gerados na compilação (`*.aux`, `*.log`, `*.toc`, `*.out`, `*.bbl`, `*.blg`, `*.nlo`, `*.nls`, `*.synctex.gz`) e arquivos de workspace da IDE (`*.code-workspace`, `.vscode/`).
+- **Ignore (coloque no `.gitignore`):** arquivos temporários gerados na compilação (`*.aux`, `*.log`, `*.toc`, `*.out`, `*.bbl`, `*.blg`, `*.nlo`, `*.nls`, `*.synctex.gz`).

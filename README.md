@@ -30,7 +30,6 @@ Repositório de apoio para a palestra **"Domine o LaTeX na Engenharia Elétrica:
    ```bash
    git clone https://github.com/jeanjpimenta/eng-eletrica-ifg-goiania.git
    ```
-   *(O arquivo `.gitignore` já está configurado para ignorar arquivos temporários de compilação e o `.code-workspace`.)*
 
 ---
 
