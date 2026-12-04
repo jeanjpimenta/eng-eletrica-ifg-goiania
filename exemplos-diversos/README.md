@@ -1,6 +1,8 @@
 # Exemplos Diversos — 60 Demonstrações Multidisciplinares em LaTeX
 
-Esta pasta contém um arquivo único (`versatilidade-latex.tex` / `.pdf`) com **60 exemplos práticos** divididos em 6 grandes áreas (com sumário clicável):
+## Arquivos Disponíveis
+- **`versatilidade-latex.tex` / `.pdf`** — **60 exemplos práticos** divididos em 6 grandes áreas (com sumário clicável):
+- **`fisica-nuclear-e-quantica.tex` / `.pdf`** — Exemplos visuais dedicados a **Física Nuclear e Mecânica Quântica** (Poço Infinito $|\psi_n|^2$, Densidade Radial do Hidrogênio $1s/2s/2p$, Tunelamento Quântico, Fissão do $^{235}\text{U}$ e Decaimento Radioativo).
 
 1. **Ciências Exatas e Computação (1–10):** Teoremas (`amsthm`), Matrizes, Integrais Polares, `cases`, Árvore Binária, Autômato Finito (`automata`), Grafos, Pseudocódigo, Distribuição Normal e Regressão Linear.
 2. **Física, Química e Engenharias (11–20):** Dirac + Plano Inclinado, Diagrama de Feynman, Lente Convergente, Ciclo de Carnot, Estequiometria, Anel Benzênico, Viga Biapoiada, Ponte de Wheatstone, Controle Subamortecido e Órbita de Kepler.
@@ -13,4 +15,5 @@ Esta pasta contém um arquivo único (`versatilidade-latex.tex` / `.pdf`) com **
 ```bash
 pdflatex versatilidade-latex.tex
 pdflatex versatilidade-latex.tex
+pdflatex fisica-nuclear-e-quantica.tex
 ```
