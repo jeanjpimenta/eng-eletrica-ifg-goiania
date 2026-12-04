@@ -62,7 +62,7 @@ meu-tcc-eletrica/
 ### Raiz do Projeto
 - **`meu-tcc.tex` (baseado em `modelo-eletrica.tex`):** é o "maestro" do documento. Nele você define:
   - Tipo de documento (`[preprojetot]`, `[qualificacaot]`, `[tcc]` ou `[relatorio]`);
-  - Seus dados (autor, título, subtítulo, curso, câmpus, data, orientador);
+  - Seus dados (autor, título, subtítulo, curso, campus, data, orientador);
   - Quais listas automáticas gerar em `\tabelas[fig,tab,qua,alg,cod,sig,sim]`;
   - A ordem em que os capítulos da pasta `tex/` são incluídos com `\input{./tex/...}`.
 - **`ficha.pdf`, `termo.pdf` e `aprovacao.pdf`:** só são usados na **versão final pós-defesa** do TCC.

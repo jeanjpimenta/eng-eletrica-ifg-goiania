@@ -1,4 +1,4 @@
-# LaTeX para Engenharia Elétrica — IFG Câmpus Goiânia
+# LaTeX para Engenharia Elétrica — IFG Campus Goiânia
 
 Repositório de apoio para a palestra **"Domine o LaTeX na Engenharia Elétrica: TCC, Iniciação Científica e Relatórios"**, contendo modelos prontos, apresentação em Beamer e exemplos de currículos.
 

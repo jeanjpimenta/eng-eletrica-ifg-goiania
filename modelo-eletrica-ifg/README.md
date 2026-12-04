@@ -1,4 +1,4 @@
-# Modelo Didático de Engenharia Elétrica — IFG Câmpus Goiânia
+# Modelo Didático de Engenharia Elétrica — IFG Campus Goiânia
 
 Modelo adaptado da `classe-ifg` para alunos de **Engenharia Elétrica (Departamento IV — IFG Goiânia)** elaborarem **TCC**, **Iniciação Científica (Pré-projeto)**, **Qualificação** e **Relatórios de Disciplina/Laboratório**.
 
